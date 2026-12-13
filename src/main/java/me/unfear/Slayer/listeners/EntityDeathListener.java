@@ -15,46 +15,55 @@ import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.persistence.PersistentDataType;
 
 public class EntityDeathListener implements Listener {
-    private final Language language;
-    private final SlayerLoader config;
 
-    public EntityDeathListener(final Language language, final SlayerLoader config) {
-        this.language = language;
-        this.config = config;
+  private final Language language;
+  private final SlayerLoader config;
+
+  public EntityDeathListener(final Language language, final SlayerLoader config) {
+
+    this.language = language;
+    this.config = config;
+  }
+
+  private void sendActionBar(final Player player, final PlayerData data) {
+
+    if(!config.isActionBarEnabled()) return;
+    final int kills = data.getKills();
+    final int required = data.getCurrentTask().getKills();
+    if(required < kills) return;
+    final String text = language.actionBar(kills, required);
+    player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(text));
+
+  }
+
+  @EventHandler
+  void onDeath(final EntityDeathEvent e) {
+
+    if(e.getEntity().getKiller() == null || e.getEntity() instanceof Player) return;
+
+    final Player player = e.getEntity().getKiller();
+
+    final Entity entity = e.getEntity();
+    final boolean spawner = entity.getPersistentDataContainer().getOrDefault(Main.inst.entityKey(), PersistentDataType.BOOLEAN, false);
+
+    final SlayerLoader loader = Main.inst.getSlayerLoader();
+    if(spawner && !loader.isAllowSpawners()) return;
+
+    final PlayerData data = loader.getPlayerData(player.getUniqueId());
+
+    for(final MobType mobType : Main.inst.getMobTypeLoader().getMobTypes()) {
+      if(!mobType.isThis(entity)) continue;
+      data.incrementEntityKills(mobType.getId());
+      break;
     }
 
-    private void sendActionBar(final Player player, final PlayerData data) {
-        if (!config.isActionBarEnabled()) return;
-        final int kills = data.getKills();
-        final int required = data.getCurrentTask().getKills();
-        if (required < kills) return;
-        final String text = language.actionBar(kills, required);
-        player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(text));
-
+    if(data.getCurrentTask() == null || !data.getCurrentTask().getMobType().isThis(entity)) return;
+    if(data.completedCurrentTask()) return;
+    data.setKills(data.getKills() + 1);
+    data.addExperience(data.getCurrentTask().getExperiencePerKill(), "MONSTER:" + data.getCurrentTask().getMobType().getId());
+    if(data.completedCurrentTask()) {
+      data.addExperience(data.getCurrentTask().getCompletionExperience(), "TASK_COMPLETION");
     }
-
-    @EventHandler
-    void onDeath(final EntityDeathEvent e) {
-        if (e.getEntity().getKiller() == null || e.getEntity() instanceof Player) return;
-
-        final Player player = e.getEntity().getKiller();
-
-        final Entity entity = e.getEntity();
-        final boolean spawner = entity.getPersistentDataContainer().getOrDefault(Main.inst.entityKey(), PersistentDataType.BOOLEAN, false);
-
-        final SlayerLoader loader = Main.inst.getSlayerLoader();
-        if (spawner && !loader.isAllowSpawners()) return;
-
-        final PlayerData data = loader.getPlayerData(player.getUniqueId());
-
-        for (final MobType mobType : Main.inst.getMobTypeLoader().getMobTypes()) {
-            if (!mobType.isThis(entity)) continue;
-            data.incrementEntityKills(mobType.getId());
-            break;
-        }
-
-        if (data.getCurrentTask() == null || !data.getCurrentTask().getMobType().isThis(entity)) return;
-        data.setKills(data.getKills() + 1);
-        sendActionBar(player, data);
-    }
+    sendActionBar(player, data);
+  }
 }

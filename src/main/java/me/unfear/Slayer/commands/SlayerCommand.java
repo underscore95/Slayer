@@ -14,40 +14,40 @@ import org.jetbrains.annotations.NotNull;
 
 public class SlayerCommand implements CommandExecutor {
 
-    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command cmd, @NotNull String label, @NotNull String[] args) {
+  public boolean onCommand(@NotNull final CommandSender sender, @NotNull final Command cmd, @NotNull final String label, @NotNull final String[] args) {
 
-        Player target = null;
-        if (sender instanceof Player) target = (Player) sender;
+    Player target = null;
+    if(sender instanceof Player) target = (Player)sender;
 
-        if (args.length > 0) {
-            target = Bukkit.getPlayer(args[0]);
-            if (!sender.hasPermission(Chat.format("slayer.openothers"))) {
-                sender.sendMessage(Chat.format("&cYou need the permission slayer.openothers to do this!"));
-                return false;
-            }
-
-            if (target == null) {
-                sender.sendMessage(Chat.format("&c" + args[0] + " is offline!"));
-                return false;
-            }
-        }
-
-        if (target == null) {
-            sender.sendMessage(Chat.format("&c/slayer [<player>] [-s]"));
-            return false;
-        }
-
-        if (!target.getName().equals(sender.getName()) && args.length > 1 && args[1].equalsIgnoreCase("-s")) {
-            sender.sendMessage(Chat.format("&7Opened the Slayer menu for &e" + target.getName()));
-        }
-
-        final PlayerData data = Main.inst.getSlayerLoader().getPlayerData(target.getUniqueId());
-        if (data.completedCurrentTask()) {
-            SlayerRewardMenu.create(target, data).show(target);
-        } else {
-            SlayerMenu.create(target, data).show(target);
-        }
-
+    if(args.length > 0) {
+      target = Bukkit.getPlayer(args[0]);
+      if(!sender.hasPermission(Chat.format("slayer.openothers"))) {
+        sender.sendMessage(me.unfear.Slayer.Progression.message("slayercommand-1", "&cYou need the permission slayer.openothers to do this!"));
         return true;
+      }
+
+      if(target == null) {
+        sender.sendMessage(me.unfear.Slayer.Progression.message("player-offline", "&c%player% is offline!").replace("%player%", args[0]));
+        return true;
+      }
     }
+
+    if(target == null) {
+      sender.sendMessage(me.unfear.Slayer.Progression.message("slayercommand-2", "&c/slayer [<player>] [-s]"));
+      return true;
+    }
+
+    if(!target.getName().equals(sender.getName()) && args.length > 1 && args[1].equalsIgnoreCase("-s")) {
+      sender.sendMessage(me.unfear.Slayer.Progression.message("opened-menu", "&7Opened the Slayer menu for &e%player%").replace("%player%", target.getName()));
+    }
+
+    final PlayerData data = Main.inst.getSlayerLoader().getPlayerData(target.getUniqueId());
+    if(data.completedCurrentTask()) {
+      SlayerRewardMenu.create(target, data).show(target);
+    } else {
+      SlayerMenu.create(target, data).show(target);
+    }
+
+    return true;
+  }
 }

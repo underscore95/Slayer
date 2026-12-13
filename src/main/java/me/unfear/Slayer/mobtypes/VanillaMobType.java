@@ -6,20 +6,23 @@ import org.bukkit.entity.EntityType;
 
 public class VanillaMobType extends MobType {
 
-	private final EntityType entityType;
-	public VanillaMobType(int id, String name, Material material, EntityType entityType) {
-		super(id, name, material);
-		this.entityType = entityType;
-	}
-	
-	public EntityType getEntityType() {
-		return entityType;
-	}
+  private final EntityType entityType;
 
-	@Override
-	public boolean isThis(Entity entity) {
-		return entity != null && entity.getType() == this.getEntityType();
-	}
+  public VanillaMobType(final int id, final String name, final Material material, final EntityType entityType) {
 
-	
+    super(id, name, material);
+    this.entityType = entityType;
+  }
+
+  public EntityType getEntityType() {
+
+    return entityType;
+  }
+
+  @Override
+  public boolean isThis(final Entity entity) {
+
+    return entity != null && entity.getType() == this.getEntityType();
+  }
+
 }

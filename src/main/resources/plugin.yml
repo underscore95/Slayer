@@ -5,9 +5,20 @@ authors:
   - creatorfromhell
 api-version: 1.13
 description: Receive slayer tasks from the Slayer Master
-version: 0.5.7
+version: 0.6.0
 softdepend: [ MythicMobs, PlaceholderAPI ]
 commands:
+  slayerprogress:
+    description: Slayer progression and XP boosts
+    usage: /slayerprogress [boost <player> <multiplier> <minutes>]
+  slayerxp:
+    description: Manage Slayer experience
+    usage: /slayerxp <give|take|set|reset|info|thresholds> [player] [amount]
+    permission: slayer.progression.admin
+  slayerlevel:
+    description: Manage Slayer levels
+    usage: /slayerlevel <set|info|thresholds> [player] [level]
+    permission: slayer.progression.admin
   slayer:
     description: Open the slayer menu
     permission: slayer.open

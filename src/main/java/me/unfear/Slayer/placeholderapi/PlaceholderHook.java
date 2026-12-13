@@ -6,9 +6,10 @@ import java.util.logging.Logger;
 
 public class PlaceholderHook {
 
-    public void hook(PluginDescriptionFile pluginDescriptionFile, Logger logger) {
-        SlayerPlaceholderExpansion expansion = new SlayerPlaceholderExpansion(pluginDescriptionFile);
-        expansion.register();
-        logger.info("Hooked into PlaceholderAPI!");
-    }
+  public void hook(final PluginDescriptionFile pluginDescriptionFile, final Logger logger) {
+
+    final SlayerPlaceholderExpansion expansion = new SlayerPlaceholderExpansion(pluginDescriptionFile);
+    expansion.register();
+    logger.info("Hooked into PlaceholderAPI!");
+  }
 }
