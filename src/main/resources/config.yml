@@ -165,3 +165,31 @@ shop:
       material: PAPER
       itemAmount: 1
       purchases: 5
+# Slayer XP is separate from vanilla XP and Slayer points.
+progression:
+  auto-milestones: true
+  events: {}
+  stacking: MULTIPLICATIVE
+  world-multipliers: {}
+  virtual-levels: false
+  virtual-max-level: 120
+  history-limit: 50
+  xp-actionbar: true
+  level-rewards: {}
+  global-multiplier: 1.0
+  xp-cap: 9223372036854775807
+  permission-multipliers: {}
+  enabled: true
+  mode: RUNESCAPE
+  max-level: 99
+  scale: 1.0
+  base: 100
+  growth: 1.1
+  default-experience-per-kill: 25
+  default-completion-experience: 0
+  level-up-message: '&aYour Slayer level is now %level%!'
+  level-up-sound: true
+  # CUSTOM mode requires a strictly increasing threshold for every level 2 through max-level.
+  thresholds:
+    2: 83
+    3: 174

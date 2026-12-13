@@ -9,20 +9,22 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
 public class CollectRewardCommand implements CommandExecutor {
-    @Override
-    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
-        Player player = PlayerArg.get(sender, args, 0, "slayer.collectreward.others");
-        if (player == null) return true;
 
-        PlayerData data = Main.inst.getSlayerLoader().getPlayerData(player.getUniqueId());
-        if (data.completedCurrentTask()) {
-            player.sendMessage(Main.inst.getLanguage().rewardClaimed());
-            data.setTasksCompleted(data.getTasksCompleted() + 1);
-            data.setPoints(data.getPoints() + data.getReward());
-            data.setCurrentTask(null);
-        } else {
-            sender.sendMessage(Main.inst.getLanguage().taskNotComplete());
-        }
-        return true;
+  @Override
+  public boolean onCommand(@NotNull final CommandSender sender, @NotNull final Command command, @NotNull final String label, @NotNull final String[] args) {
+
+    final Player player = PlayerArg.get(sender, args, 0, "slayer.collectreward.others");
+    if(player == null) return true;
+
+    final PlayerData data = Main.inst.getSlayerLoader().getPlayerData(player.getUniqueId());
+    if(data.completedCurrentTask()) {
+      player.sendMessage(Main.inst.getLanguage().rewardClaimed());
+      data.setTasksCompleted(data.getTasksCompleted() + 1);
+      data.setPoints(data.getPoints() + data.getReward());
+      data.setCurrentTask(null);
+    } else {
+      sender.sendMessage(Main.inst.getLanguage().taskNotComplete());
     }
+    return true;
+  }
 }

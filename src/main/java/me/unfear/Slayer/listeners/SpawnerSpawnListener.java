@@ -9,9 +9,10 @@ import org.bukkit.persistence.PersistentDataType;
 
 public class SpawnerSpawnListener implements Listener {
 
-	@EventHandler
-	void onSpawn(final SpawnerSpawnEvent e) {
-		final Entity entity = e.getEntity();
-		entity.getPersistentDataContainer().set(Main.inst.entityKey(), PersistentDataType.BOOLEAN, true);
-	}
+  @EventHandler
+  void onSpawn(final SpawnerSpawnEvent e) {
+
+    final Entity entity = e.getEntity();
+    entity.getPersistentDataContainer().set(Main.inst.entityKey(), PersistentDataType.BOOLEAN, true);
+  }
 }

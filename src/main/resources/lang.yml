@@ -56,3 +56,66 @@ REWARD_GUI_BACK_LORE: "&7Go back to the &4Slayer Master"
 
 # Action Bar
 ACTION_BAR: "&cSlayer Progress: &4%kills% &8/ &4%required%"
+# Progression messages. Existing installations may merge this section.
+PROGRESSION:
+  admin-info: Level %level% | XP %xp% | Remaining %remaining%
+  admin-no-change: No change (or cancelled).
+  admin-updated: Progression updated.
+  boost-set: '&aBoost applied.'
+  cancel-disabled: '&cCancelling tasks is disabled in the config.yml!'
+  command-denied: '&cYou do not have permission to use this command.'
+  delivery-not-resolved: '&cNo pending delivery resolved.'
+  delivery-resolved: '&aDelivery resolved.'
+  givepointscommand-1: '&cInvalid usage! /givepoints <amount> <player> [-s]'
+  givepointscommand-2: '&cThat isn''t an integer!'
+  givepointscommand-3: '&cThat player is offline!'
+  gui-back: Back
+  gui-boost: '&6XP multiplier'
+  gui-history: '&6Recent XP history'
+  gui-level: '&7Level: '
+  gui-multiplier-value: '%multiplier%x'
+  gui-profile: '&6Slayer progression'
+  gui-remaining: '&7Remaining: '
+  gui-rewards: '&6Claim milestones'
+  gui-title: Slayer Progression
+  gui-virtual: '&7Virtual level: '
+  gui-xp: '&7XP: '
+  history-date-pattern: MMM d, yyyy HH:mm
+  history-delta: '%+,d XP'
+  history-empty: '&7No recent XP history.'
+  history-separator: ' | '
+  history-total: 'Total: %,d XP'
+  level-up: '&aYour Slayer level is now %level%!'
+  milestone: '&6Slayer milestone %level% claimed!'
+  monster-xp: '&7Recorded monster XP: '
+  next: Next
+  no-eligible-tasks: '&cNo eligible Slayer tasks are available.'
+  no-task: None
+  opened-menu: '&7Opened the Slayer menu for &e%player%'
+  placeholder-unavailable: N/A
+  player-offline: '&c%player% is offline!'
+  points-updated: '&c%player% &7now has &2%points% Slayer Points&7.'
+  previous: Previous
+  profile-level: '&6Slayer level: '
+  profile-max: Maximum level
+  profile-next: 'XP to next level: '
+  profile-xp: '&7Slayer XP: '
+  progressioncommand-1: No permission.
+  progressioncommand-2: Unknown player.
+  progressioncommand-3: Invalid progression arguments.
+  reloaded: '&aReloaded Slayer config!'
+  slayercommand-1: '&cYou need the permission slayer.openothers to do this!'
+  slayercommand-2: '&c/slayer [<player>] [-s]'
+  source-admin: Administration
+  source-api: Plugin API
+  source-gameplay: Gameplay
+  source-monster: Monster %mob%
+  source-task_completion: Task completion
+  source-unknown: '%source%'
+  threshold-row: '%level%: %xp%'
+  unlocks-title: Slayer unlocks
+  usage-slayerlevel: '&c/slayerlevel <set|info|thresholds> [player] [level]'
+  usage-slayerprogress: '&c/slayerprogress [boost <player> <multiplier> <minutes>
+    | resolve <uuid> <level> <retry|skip>]'
+  usage-slayerxp: '&c/slayerxp <give|take|set|reset|info|thresholds> [player] [amount]'
+  xp-gain: '&a+%xp% Slayer XP'
