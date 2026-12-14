@@ -58,6 +58,132 @@ REWARD_GUI_BACK_LORE: "&7Go back to the &4Slayer Master"
 ACTION_BAR: "&cSlayer Progress: &4%kills% &8/ &4%required%"
 # Progression messages. Existing installations may merge this section.
 PROGRESSION:
+  arsenal-ui-parent-link: "Previous tier"
+  arsenal-ui-children: "Next tiers"
+  arsenal-ui-title: "Slayer Arsenal"
+  arsenal-ui-all: "All equipment"
+  arsenal-ui-weapons: "Weapons"
+  arsenal-ui-armor: "Armor"
+  arsenal-ui-components: "Components"
+  arsenal-ui-upgrades: "Upgrades"
+  arsenal-ui-sets: "Armor sets"
+  arsenal-ui-collection: "Collection log"
+  arsenal-ui-bonuses: "Combat bonuses"
+  arsenal-ui-unlocked: "&aUnlocked"
+  arsenal-ui-locked: "&cLocked"
+  arsenal-ui-active: "&aActive"
+  arsenal-ui-inactive: "&cInactive"
+  arsenal-ui-effect: "&7%scope% / %target%: +%damage% damage, +%xp% XP"
+  arsenal-ui-parent: "&7Prerequisite: "
+  arsenal-ui-provider: "&cItem provider unavailable"
+  arsenal-ui-acquired: "&7Acquired: "
+  arsenal-ui-upgraded: "&7Upgraded: "
+  arsenal-ui-previous: "Previous"
+  arsenal-ui-next: "Next"
+  arsenal-ui-page: "Page "
+  arsenal-ui-discovered: "Discovered: "
+  arsenal-ui-back: "Back"
+  arsenal-ui-confirm-title: "Confirm Arsenal transaction"
+  arsenal-ui-preview-title: "Equipment preview"
+  arsenal-ui-more: "More details: /slayerarsenal info "
+  arsenal-ui-confirm: "Confirm"
+  arsenal-ui-craft: "Craft"
+  arsenal-ui-upgrade: "Upgrade"
+  arsenal-parent: '&7Upgrade from: '
+  arsenal-missing-parent: '&cMissing prerequisite equipment in inventory.'
+  arsenal-missing-component: '&cMissing Slayer crafting components.'
+  arsenal-diagnostic-config: 'Arsenal configuration rejected: %detail%'
+  arsenal-diagnostic-migration: 'Arsenal migration rejected: %detail%'
+  arsenal-diagnostic-component: 'Invalid Arsenal component: %detail%'
+  arsenal-diagnostic-equipment: 'Invalid Arsenal equipment: %detail%'
+  arsenal-diagnostic-set: 'Invalid Arsenal armor set: %detail%'
+  arsenal-diagnostic-modifier: 'Invalid Arsenal modifier: %detail%'
+  arsenal-diagnostic-callback: 'Arsenal modifier failed: %detail%'
+  arsenal-diagnostic-craft: 'Arsenal crafting failed: %detail%'
+  arsenal-diagnostic-recovery: 'Arsenal recovery failed: %detail%'
+  arsenal-diagnostic-background: 'Arsenal background save failed'
+  arsenal-diagnostic-prune: 'Arsenal receipt cleanup skipped: %detail%'
+  arsenal-diagnostic-save: 'Arsenal collection save failed: %detail%'
+  arsenal-ui-recovery-state: '&7Inventory comparison: '
+  arsenal-missing-parent: '&cMissing prerequisite equipment in inventory.'
+  arsenal-player: '&cPlayers only.'
+  arsenal-unlocked: '&aUnlocked'
+  arsenal-locked: '&cLocked'
+  arsenal-usage: '&7/slayerarsenal info <id> | craft <id> | upgrade <id>'
+  arsenal-unknown: '&cUnknown equipment.'
+  arsenal-bonuses: '&7Damage / XP bonus: %damage% / %xp%'
+  arsenal-ingredients: '&cMissing plain crafting materials.'
+  arsenal-crafted: '&aEquipment crafted.'
+  arsenal-busy: '&cCrafting already in progress.'
+  arsenal-cancelled: '&cCrafting cancelled.'
+  arsenal-changed: '&cCrafting state changed. Try again.'
+  arsenal-failed: '&cCrafting failed. Check your inventory.'
+  arsenal-pending: '&cPending Arsenal transaction. Contact staff.'
+  arsenal-denied: '&cPermission denied.'
+  arsenal-recovery-usage: '&7/slayerarsenal recovery <player UUID> <inspect|commit|discard>'
+  arsenal-no-pending: '&cNo available pending transaction.'
+  arsenal-ui-recovery-record: '&7Pending transaction: '
+  arsenal-already-recorded: '&cCollection already recorded; use commit.'
+  arsenal-resolved: '&aTransaction resolved.'
+  arsenal-space: '&cFree inventory space first.'
+  encounter-diagnostic-arena-cleanup-failed: 'Arena cleanup failed: '
+  encounter-diagnostic-invalid-encounter: 'Invalid encounter '
+  encounter-diagnostic-provider-failed: 'Provider failed: '
+  encounter-diagnostic-encounter-spawn-failed: 'Encounter spawn failed: '
+  encounter-diagnostic-invalid-encounter-milestone: 'Invalid encounter milestone: '
+  encounter-diagnostic-invalid-encounter-drop: 'Invalid encounter drop: '
+  encounter-diagnostic-encounter-reward-requires-recovery: 'Encounter reward requires recovery: '
+  encounter-diagnostic-cannot-inspect-reward-journal: 'Cannot inspect reward journal: '
+  encounter-diagnostic-arena-respawn-recovery: 'Arena respawn recovery: '
+  encounter-diagnostic-reward-recovery: 'Reward recovery: '
+  encounter-diagnostic-ability-failed: 'Ability failed: '
+  encounter-diagnostic-slayer-arena-return-pending: 'Slayer arena return pending: '
+  encounter-diagnostic-slayer-private-arena-cleanup-deferred: 'Slayer private arena cleanup deferred: '
+  encounter-arena-private: "&cThis arena is private."
+  encounter-assignment-line: "%id%: %kills%/%target%"
+  encounter-spawn: '&cA Slayer encounter has appeared!'
+  encounter-inventory-full: '&eFree inventory space to receive your encounter reward.'
+  encounter-victory: '&aSlayer encounter defeated!'
+  encounter-unavailable: '&cEncounter unavailable.'
+  boss-assignment-start: '&aBoss assignment accepted!'
+  encounter-recovery-entry: '%id% %owner% step=%step% %state%'
+  encounter-recovery-resolved: '&aReward resolution recorded: %id%'
+  encounter-recovery-failed: '&cReward recovery failed: %error%'
+  encounter-reward-pending: '&cAn encounter reward is awaiting recovery.'
+  encounter-none: 'None'
+  encounter-phase-default: "&cThe encounter grows stronger!"
+  encounter-stat-line: "%id%: %count%"
+  encounter-menu-browse: "Slayer Encounters"
+  encounter-menu-collection: "Encounter Collection"
+  encounter-menu-kills: "&7Kills: "
+  encounter-menu-unlocked: "&aUnlocked"
+  encounter-menu-locked: "&cLocked"
+  encounter-menu-required-kills: "&7Required kills: "
+  encounter-menu-cost: "&7Summon cost: "
+  encounter-menu-reward: "&7XP / points: "
+  encounter-menu-cooldown: "&7Cooldown (seconds): "
+  encounter-menu-previous: "&ePrevious"
+  encounter-menu-next: "&eNext"
+  encounter-menu-assignment: "&eBoss assignment"
+  encounter-menu-summon: "&cSummon boss"
+  encounter-menu-accept: "&aAccept assignment"
+  encounter-menu-bonus: "&7Bonus: "
+  encounter-menu-back: "&eBack"
+  encounter-menu-abandon: "&cConfirm abandonment"
+  master-tier: "&7Reputation tier: "
+  master-shop-hint: "&7Right-click to open shop"
+  master-shop-title: "Master Shop: "
+  masters-title: 'Slayer Masters'
+  master-locked: '&cThis master is unavailable.'
+  master-player-only: '&cPlayers only.'
+  master-completed: '&7Completed tasks: '
+  master-xp: '&7XP multiplier: '
+  master-points: '&7Points multiplier: '
+  unlock-locked: '&cRequirements not met.'
+  unlock-available: '&aAvailable'
+  unlock-category-task: 'Assignment'
+  unlock-category-master: 'Master'
+  unlock-category-shop_item: 'Shop item' 
   admin-info: Level %level% | XP %xp% | Remaining %remaining%
   admin-no-change: No change (or cancelled).
   admin-updated: Progression updated.
@@ -119,3 +245,21 @@ PROGRESSION:
     | resolve <uuid> <level> <retry|skip>]'
   usage-slayerxp: '&c/slayerxp <give|take|set|reset|info|thresholds> [player] [amount]'
   xp-gain: '&a+%xp% Slayer XP'
+
+  assignment-info: '&7Streak / best / block slots:'
+  assignment-usage: '&7/slayerassignment <skip|block|unblock|prefer|unprefer|extend|reputation> [task ID]'
+  assignment-success: '&aAssignment updated.'
+  assignment-failed: '&cAction unavailable. Check task status, points and limits.'
+
+  assignment-title: Assignments
+  assignment-block-click: '&7Left: block/unblock'
+  assignment-prefer-click: '&7Right: prefer/unprefer'
+  assignment-skip: Skip assignment
+  assignment-extend: Extend assignment
+  assignment-reputation: Master reputation
+  assignment-confirm: Confirm action
+  requirement-permission: '&7Permission: '
+  requirement-reputation: '&7Reputation: '
+  npc-usage: '&7/slayernpc <providers|bind|unbind> [provider] [npc] [master]'
+  npc-success: '&aBinding updated.'
+  npc-failed: '&cInvalid binding.'

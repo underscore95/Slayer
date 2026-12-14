@@ -90,7 +90,9 @@ public final class ProgressionStore {
 
   private static void reap() {
 
-      for(final UUID id : new ArrayList<>(pending.keySet())) { if(pending.get(id).isDone()) finish(id); }
+    for(final UUID id : new ArrayList<>(pending.keySet())) {
+      if(pending.get(id).isDone()) finish(id);
+    }
   }
 
   private static void evict() {
@@ -134,9 +136,9 @@ public final class ProgressionStore {
   public static void close() {
 
     for(final UUID id : new ArrayList<>(pending.keySet())) finish(id);
-      for(final UUID id : new ArrayList<>(dirty)) {
-          if(!flush(id)) Main.inst.getLogger().severe("Unsaved progression: " + id);
-      }
+    for(final UUID id : new ArrayList<>(dirty)) {
+      if(!flush(id)) Main.inst.getLogger().severe("Unsaved progression: " + id);
+    }
     writer.shutdown();
   }
 }

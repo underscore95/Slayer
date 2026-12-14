@@ -19,9 +19,9 @@ public final class ProgressionSchedule {
         final Instant start = Instant.parse(e.getString("start", ""));
         final Instant end = Instant.parse(e.getString("end", ""));
         final double factor = e.getDouble("multiplier", 1);
-          if(!now.isBefore(start) && now.isBefore(end) && Double.isFinite(factor) && factor >= 1) {
-              result = Math.max(result, factor);
-          }
+        if(!now.isBefore(start) && now.isBefore(end) && Double.isFinite(factor) && factor >= 1) {
+          result = Math.max(result, factor);
+        }
       } catch(final java.time.DateTimeException ignored) { }
     }
     return result;

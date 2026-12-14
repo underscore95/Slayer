@@ -17,6 +17,7 @@ public final class MilestoneDelivery {
   private MilestoneDelivery() { }
 
   private static boolean persist(final UUID id) {
+
     ProgressionStore.mark(id);
     return ProgressionStore.flush(id);
   }

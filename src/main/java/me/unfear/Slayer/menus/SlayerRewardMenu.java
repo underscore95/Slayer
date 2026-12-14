@@ -64,12 +64,11 @@ public class SlayerRewardMenu {
     // Collect rewards button
     final StaticPane rewardPane = new StaticPane(1, 1, Priority.NORMAL);
     rewardPane.addItem(new GuiItem(reward, event->{
+      if(!data.completedCurrentTask()) return;
       event.getWhoClicked().closeInventory();
       event.getWhoClicked().sendMessage(Main.inst.getLanguage().rewardClaimed());
 
-      data.setTasksCompleted(data.getTasksCompleted() + 1);
-      data.setPoints(data.getPoints() + data.getReward());
-      data.setCurrentTask(null);
+      me.unfear.Slayer.assignment.AssignmentService.claim(data);
 
       if(Main.inst.getSlayerLoader().isClaimRewardOpensMainMenu()) {
         Bukkit.getScheduler().runTaskLater(Main.inst, ()->{

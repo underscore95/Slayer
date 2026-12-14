@@ -19,9 +19,7 @@ public class CollectRewardCommand implements CommandExecutor {
     final PlayerData data = Main.inst.getSlayerLoader().getPlayerData(player.getUniqueId());
     if(data.completedCurrentTask()) {
       player.sendMessage(Main.inst.getLanguage().rewardClaimed());
-      data.setTasksCompleted(data.getTasksCompleted() + 1);
-      data.setPoints(data.getPoints() + data.getReward());
-      data.setCurrentTask(null);
+      me.unfear.Slayer.assignment.AssignmentService.claim(data);
     } else {
       sender.sendMessage(Main.inst.getLanguage().taskNotComplete());
     }

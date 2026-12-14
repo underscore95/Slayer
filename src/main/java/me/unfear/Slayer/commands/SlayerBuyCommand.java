@@ -50,6 +50,10 @@ public class SlayerBuyCommand implements CommandExecutor {
 
     final PlayerData data = Main.inst.getSlayerLoader().getPlayerData(player.getUniqueId());
 
+    if(!Main.inst.getUnlocks().allows("slayer:shop/" + id, player, data)) {
+      sender.sendMessage(me.unfear.Slayer.Progression.message("unlock-locked", "&cRequirements not met."));
+      return true;
+    }
     // can player buy more of this item?
     if(data.getShopItemsPurchased().getOrDefault(shopItem.id(), 0) >= shopItem.purchases()
        && shopItem.purchases() != -1) {
@@ -65,6 +69,7 @@ public class SlayerBuyCommand implements CommandExecutor {
     // player is able to buy it, so buy it
     data.setPoints(data.getPoints() - shopItem.cost());
     data.getShopItemsPurchased().put(shopItem.id(), data.getShopItemsPurchased().getOrDefault(shopItem.id(), 0) + 1);
+    data.save();
     for(final String cmd : shopItem.commands()) {
       Bukkit.getServer().dispatchCommand(Bukkit.getConsoleSender(), cmd.replace("%player%", player.getName()));
     }

@@ -28,6 +28,9 @@ public class ReloadSlayerCommand implements CommandExecutor {
     language.reloadConfig();
     mobTypeLoader.reloadConfig();
     config.reloadConfig();
+    Main.inst.getMasters().reload();
+    Main.inst.getEncounters().reload();
+    Main.inst.getArsenal().reload();
     Main.inst.localizeCommands();
     sender.sendMessage(me.unfear.Slayer.Progression.message("reloaded", "&aReloaded Slayer config!"));
     return true;

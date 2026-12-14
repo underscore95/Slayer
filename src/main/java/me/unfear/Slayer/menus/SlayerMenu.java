@@ -127,16 +127,27 @@ public class SlayerMenu {
       main.addItem(new GuiItem(receiveTask, event->{
         event.getWhoClicked().closeInventory();
         if(data.getCurrentTask() != null) {
-          data.setCurrentTask(null);
+          if(!me.unfear.Slayer.assignment.AssignmentService.cancel(data, false)) return;
           event.getWhoClicked().sendMessage(Main.inst.getLanguage().taskCancelled());
           return;
         }
-        data.receiveTask((Player)event.getWhoClicked());
+        me.unfear.Slayer.master.MasterMenu.open((Player)event.getWhoClicked(), 0);
       }), 7, 1);
     }
 
+    final ItemStack manage = new ItemStack(Material.BOOK);
+    final ItemMeta manageMeta = manage.getItemMeta();
+    manageMeta.setDisplayName(me.unfear.Slayer.Progression.message("assignment-title", "Assignments"));
+    manage.setItemMeta(manageMeta);
+    main.addItem(new GuiItem(manage, e->me.unfear.Slayer.assignment.AssignmentMenu.open(player, 0)), 7, 2);
+
     if(data.getCurrentTask() != null) { main.addItem(new GuiItem(current), 1, 1); }
 
+    final ItemStack arsenal = new ItemStack(Material.DIAMOND_SWORD);
+    final ItemMeta arsenalMeta = arsenal.getItemMeta();
+    arsenalMeta.setDisplayName(me.unfear.Slayer.Progression.message("arsenal-ui-title", "Slayer Arsenal"));
+    arsenal.setItemMeta(arsenalMeta);
+    main.addItem(new GuiItem(arsenal, e->Bukkit.getScheduler().runTask(Main.inst, ()->Main.inst.getArsenal().open(player))), 4, 0);
     gui.addPane(Slot.fromXY(0, 0), main);
 
     return gui;

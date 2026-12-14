@@ -39,6 +39,7 @@ public class EntityDeathListener implements Listener {
   @EventHandler
   void onDeath(final EntityDeathEvent e) {
 
+    if(Main.inst.getEncounters().handleDeath(e)) return;
     if(e.getEntity().getKiller() == null || e.getEntity() instanceof Player) return;
 
     final Player player = e.getEntity().getKiller();
@@ -60,10 +61,11 @@ public class EntityDeathListener implements Listener {
     if(data.getCurrentTask() == null || !data.getCurrentTask().getMobType().isThis(entity)) return;
     if(data.completedCurrentTask()) return;
     data.setKills(data.getKills() + 1);
-    data.addExperience(data.getCurrentTask().getExperiencePerKill(), "MONSTER:" + data.getCurrentTask().getMobType().getId());
+    data.addExperience(Main.inst.getArsenal().taskXp(player, data.getCurrentTask().getExperiencePerKill()), "MONSTER:" + data.getCurrentTask().getMobType().getId());
     if(data.completedCurrentTask()) {
       data.addExperience(data.getCurrentTask().getCompletionExperience(), "TASK_COMPLETION");
     }
     sendActionBar(player, data);
+    Main.inst.getEncounters().onTaskKill(player, data, entity.getLocation());
   }
 }

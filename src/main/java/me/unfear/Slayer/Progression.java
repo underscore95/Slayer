@@ -15,6 +15,7 @@ public final class Progression {
   }
 
   public static SlayerExperience curve() {
+
     return Main.inst.getSlayerLoader().getExperience();
   }
 

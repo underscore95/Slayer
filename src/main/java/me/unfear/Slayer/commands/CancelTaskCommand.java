@@ -30,7 +30,7 @@ public class CancelTaskCommand implements CommandExecutor {
       return true;
     }
 
-    playerData.setCurrentTask(null);
+    if(!me.unfear.Slayer.assignment.AssignmentService.cancel(playerData, false)) return true;
     sender.sendMessage(Main.inst.getLanguage().taskCancelled());
     return true;
   }

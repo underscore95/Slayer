@@ -26,10 +26,17 @@ public class SlayerShopMenu {
 
   private static final Language lang = Main.inst.getLanguage();
 
-  private static ArrayList<ItemStack> getShopItems(final PlayerData data) {
+  private static boolean visible(final int id, final String master) {
+
+    final List<String> shops = Main.inst.getConfig().getStringList("shop." + id + ".master-shops");
+    return master == null? shops.isEmpty() : shops.contains(master);
+  }
+
+  private static ArrayList<ItemStack> getShopItems(final Player player, final PlayerData data, final String master) {
 
     final ArrayList<ItemStack> items = new ArrayList<>();
     for(final ShopItem shopItem : Main.inst.getSlayerLoader().getShopItems()) {
+      if(!visible(shopItem.id(), master)) continue;
       if(!data.getShopItemsPurchased().containsKey(shopItem.id())) {
         data.getShopItemsPurchased().put(shopItem.id(), 0);
       }
@@ -47,6 +54,10 @@ public class SlayerShopMenu {
             }
             lore.add(Main.inst.getLanguage().tooExpensive());
           }
+          lore.addAll(Main.inst.getUnlocks().details("slayer:shop/" + shopItem.id(), data));
+          if(!Main.inst.getUnlocks().allows("slayer:shop/" + shopItem.id(), player, data)) {
+            lore.add(me.unfear.Slayer.Progression.message("unlock-locked", "&cRequirements not met."));
+          }
           meta.setLore(lore);
         }
         item.setItemMeta(meta);
@@ -58,6 +69,11 @@ public class SlayerShopMenu {
   }
 
   public static ChestGui create(final Player player, final PlayerData data, final int page) {
+
+    return create(player, data, page, null);
+  }
+
+  public static ChestGui create(final Player player, final PlayerData data, final int page, final String master) {
 
     final ItemStack background = new ItemStack(Material.GRAY_STAINED_GLASS_PANE);
     final ItemMeta backgroundMeta = background.getItemMeta();
@@ -97,12 +113,12 @@ public class SlayerShopMenu {
     }
     backButton.setItemMeta(backButtonMeta);
 
-    final ChestGui gui = new ChestGui(6, Main.inst.getLanguage().shopGuiTitle());
+    final ChestGui gui = new ChestGui(6, master == null? Main.inst.getLanguage().shopGuiTitle() : me.unfear.Slayer.Progression.message("master-shop-title", "Master Shop: ") + master);
 
     gui.setOnGlobalClick(event->event.setCancelled(true));
 
     final PaginatedPane pages = new PaginatedPane(9, 5, Pane.Priority.NORMAL);
-    pages.populateWithItemStacks(getShopItems(data));
+    pages.populateWithItemStacks(getShopItems(player, data, master));
     pages.setOnClick(event->{
       final ItemStack currentItem = event.getCurrentItem();
       if(currentItem == null) return;
@@ -121,21 +137,29 @@ public class SlayerShopMenu {
       if(id == -1) return;
 
       final ShopItem shopItem = Main.inst.getSlayerLoader().getShopItem(id);
-      if(shopItem == null) { return; }
+      if(shopItem == null || !visible(id, master)) { return; }
+      if(master != null && !Main.inst.getUnlocks().allows("slayer:master/" + master, player, data)) {
+        return;
+      }
       // can player buy more of this item? shouldn't be shown, but just in case
       if(data.getShopItemsPurchased().getOrDefault(shopItem.id(), 0) >= shopItem.purchases()
          && shopItem.purchases() != -1) { return; }
       // can player afford this item?
+      if(!Main.inst.getUnlocks().allows("slayer:shop/" + id, player, data)) {
+        player.sendMessage(me.unfear.Slayer.Progression.message("unlock-locked", "&cRequirements not met."));
+        return;
+      }
       if(data.getPoints() < shopItem.cost()) return;
 
       // player is able to buy it, so buy it
       data.setPoints(data.getPoints() - shopItem.cost());
       data.getShopItemsPurchased().put(shopItem.id(), data.getShopItemsPurchased().get(shopItem.id()) + 1);
+      data.save();
       for(final String command : shopItem.commands()) {
         Bukkit.getServer().dispatchCommand(Bukkit.getConsoleSender(), command.replace("%player%", event.getWhoClicked().getName()));
       }
 
-      create(player, data, page).show(event.getWhoClicked());
+      create(player, data, 0, master).show(event.getWhoClicked());
       event.getWhoClicked().sendMessage(Main.inst.getLanguage().transactionComplete(shopItem.cost()));
 
     });
@@ -149,6 +173,7 @@ public class SlayerShopMenu {
 
     gui.addPane(Slot.fromXY(0, 5), backgroundPane);
 
+    if(pages.getPages() == 0) pages.addPane(0, Slot.fromXY(0, 0), new StaticPane(9, 5));
     pages.setPage(page);
     gui.update();
 
@@ -156,7 +181,7 @@ public class SlayerShopMenu {
     if(page > 0) {
       navigation.addItem(new GuiItem(prevArrow, event->{
         if(pages.getPage() > 0) {
-          create(player, data, page - 1).show(event.getWhoClicked());
+          create(player, data, page - 1, master).show(event.getWhoClicked());
         }
       }), 6, 0);
     }
@@ -164,7 +189,7 @@ public class SlayerShopMenu {
     if(pages.getPage() < pages.getPages() - 1) {
       navigation.addItem(new GuiItem(new ItemStack(nextArrow), event->{
         if(pages.getPage() < pages.getPages() - 1) {
-          create(player, data, page + 1).show(event.getWhoClicked());
+          create(player, data, page + 1, master).show(event.getWhoClicked());
         }
       }), 7, 0);
     }

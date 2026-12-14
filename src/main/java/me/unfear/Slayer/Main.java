@@ -26,9 +26,24 @@ public class Main extends JavaPlugin {
   public static Main inst;
   private final NamespacedKey itemKey = new NamespacedKey(this, "slayer-shop-item-id");
   private final NamespacedKey entityKey = new NamespacedKey(this, "slayer-from-spawner");
+  private final me.unfear.Slayer.unlock.UnlockService unlocks = new me.unfear.Slayer.unlock.UnlockService();
+  private final me.unfear.Slayer.master.MasterService masters = new me.unfear.Slayer.master.MasterService();
+  private final me.unfear.Slayer.npc.NpcRegistry npcs = new me.unfear.Slayer.npc.NpcRegistry();
+  private me.unfear.Slayer.encounter.EncounterService encounters;
+  private me.unfear.Slayer.arsenal.ArsenalService arsenal;
   private MobTypeLoader mobTypeLoader;
   private SlayerLoader slayerLoader;
   private Language language;
+
+  public me.unfear.Slayer.encounter.EncounterService getEncounters() { return encounters; }
+
+  public me.unfear.Slayer.arsenal.ArsenalService getArsenal() { return arsenal; }
+
+  public me.unfear.Slayer.unlock.UnlockService getUnlocks() { return unlocks; }
+
+  public me.unfear.Slayer.master.MasterService getMasters() { return masters; }
+
+  public me.unfear.Slayer.npc.NpcRegistry getNpcRegistry() { return npcs; }
 
   public void onEnable() {
 
@@ -46,6 +61,23 @@ public class Main extends JavaPlugin {
     }
 
     final PluginManager pm = this.getServer().getPluginManager();
+    masters.reload();
+    encounters = new me.unfear.Slayer.encounter.EncounterService(this);
+    encounters.reload();
+    pm.registerEvents(encounters, this);
+    arsenal = new me.unfear.Slayer.arsenal.ArsenalService(this);
+    arsenal.reload();
+    Bukkit.getScheduler().runTaskTimer(this, arsenal::backgroundSave, 1200L, 1200L);
+    pm.registerEvents(arsenal, this);
+    Objects.requireNonNull(getCommand("slayerarsenal")).setExecutor(arsenal);
+    Objects.requireNonNull(getCommand("slayerencounter")).setExecutor(encounters);
+    Bukkit.getScheduler().runTaskTimer(this, encounters::tick, 20L, 20L);
+    npcs.register(this, new me.unfear.Slayer.npc.EntityNpcProvider());
+    if(pm.isPluginEnabled("Citizens")) {
+      npcs.register(this, new me.unfear.Slayer.npc.CitizensNpcProvider());
+    }
+    pm.registerEvents(npcs, this);
+    Objects.requireNonNull(getCommand("slayermaster")).setExecutor(new me.unfear.Slayer.commands.MasterCommand());
     pm.registerEvents(new EntityDeathListener(language, slayerLoader), this);
     pm.registerEvents(new SpawnerSpawnListener(), this);
     pm.registerEvents(new org.bukkit.event.Listener() {
@@ -71,6 +103,8 @@ public class Main extends JavaPlugin {
     Objects.requireNonNull(getCommand("slayerbuy")).setExecutor(new SlayerBuyCommand(language, slayerLoader));
     Objects.requireNonNull(getCommand("givepoints")).setExecutor(new GivePointsCommand(language, slayerLoader));
     Objects.requireNonNull(getCommand("reloadslayer")).setExecutor(new ReloadSlayerCommand(mobTypeLoader, language, slayerLoader));
+    Objects.requireNonNull(getCommand("slayernpc")).setExecutor(new me.unfear.Slayer.npc.NpcCommand());
+    Objects.requireNonNull(getCommand("slayerassignment")).setExecutor(new me.unfear.Slayer.assignment.AssignmentCommand());
     localizeCommands();
 
     new BukkitRunnable() {
@@ -95,6 +129,8 @@ public class Main extends JavaPlugin {
 
   public void onDisable() {
 
+    if(arsenal != null) arsenal.close();
+    if(encounters != null) encounters.close();
     ProgressionStore.close();
 
     if(slayerLoader != null) {

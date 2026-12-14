@@ -193,3 +193,20 @@ progression:
   thresholds:
     2: 83
     3: 174
+
+# Map provider IDs and NPC IDs to master IDs.
+npc-bindings: {}
+
+assignments:
+  skip-cost: 30
+  block-cost: 100
+  prefer-cost: 75
+  extend-cost: 50
+  extend-kills: 10
+  block-slot-levels: 20
+  preference-multiplier: 2
+  reputation-per-task: 10
+  streak-multipliers:
+    10: 5
+    50: 15
+    100: 25

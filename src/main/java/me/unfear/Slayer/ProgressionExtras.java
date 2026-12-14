@@ -32,6 +32,7 @@ public final class ProgressionExtras {
   private static YamlConfiguration read(final UUID id) { return ProgressionStore.read(id); }
 
   private static boolean save(final UUID id, final YamlConfiguration y) {
+
     ProgressionStore.mark(id);
     return ProgressionStore.flush(id);
   }
@@ -51,13 +52,13 @@ public final class ProgressionExtras {
     double permission = 1, world = 1;
     final ConfigurationSection perms = config().getConfigurationSection("progression.permission-multipliers");
     if(p != null) {
-        if(perms != null) {
-            for(final String k : perms.getKeys(false)) {
-                if(p.hasPermission(k.replace(':', '.'))) {
-                    permission = Math.max(permission, ProgressionMath.factor(perms.getDouble(k, 1)));
-                }
-            }
+      if(perms != null) {
+        for(final String k : perms.getKeys(false)) {
+          if(p.hasPermission(k.replace(':', '.'))) {
+            permission = Math.max(permission, ProgressionMath.factor(perms.getDouble(k, 1)));
+          }
         }
+      }
       world = config().getDouble("progression.world-multipliers." + p.getWorld().getName(), 1);
     }
     final YamlConfiguration y = read(d.getPlayer());
@@ -71,9 +72,9 @@ public final class ProgressionExtras {
     final ConfigurationSection section = config().getConfigurationSection("progression");
     if(section == null) return d.getLevel();
     final YamlConfiguration copy = new YamlConfiguration();
-      for(final String k : section.getKeys(true)) {
-          if(!section.isConfigurationSection(k)) copy.set(k, section.get(k));
-      }
+    for(final String k : section.getKeys(true)) {
+      if(!section.isConfigurationSection(k)) copy.set(k, section.get(k));
+    }
     copy.set("max-level", Math.max(Progression.curve().getMaxLevel(), Math.min(1000, config().getInt("progression.virtual-max-level", 120))));
     try { return new SlayerExperience(copy).getLevel(d.getExperience()); } catch(
             final IllegalArgumentException e) { return d.getLevel(); }
@@ -100,9 +101,9 @@ public final class ProgressionExtras {
     }
     ProgressionStore.mark(id);
     final Player p = Bukkit.getPlayer(id);
-      if(p != null && delta > 0 && config().getBoolean("progression.xp-actionbar", true)) {
-          p.spigot().sendMessage(net.md_5.bungee.api.ChatMessageType.ACTION_BAR, net.md_5.bungee.api.chat.TextComponent.fromLegacyText(msg("xp-gain", "&a+%xp% Slayer XP").replace("%xp%", Long.toString(delta))));
-      }
+    if(p != null && delta > 0 && config().getBoolean("progression.xp-actionbar", true)) {
+      p.spigot().sendMessage(net.md_5.bungee.api.ChatMessageType.ACTION_BAR, net.md_5.bungee.api.chat.TextComponent.fromLegacyText(msg("xp-gain", "&a+%xp% Slayer XP").replace("%xp%", Long.toString(delta))));
+    }
   }
 
   public static void milestones(final Player p, final PlayerData d) { MilestoneDelivery.deliver(p, d); }
@@ -138,9 +139,9 @@ public final class ProgressionExtras {
       case "xp_lost":
         return "" + read(d.getPlayer()).getLong("lost");
       default:
-          if(key.matches("monster_xp_[0-9]+")) {
-              return "" + read(d.getPlayer()).getLong("monsters." + key.substring(11));
-          }
+        if(key.matches("monster_xp_[0-9]+")) {
+          return "" + read(d.getPlayer()).getLong("monsters." + key.substring(11));
+        }
         return null;
     }
   }
@@ -221,6 +222,7 @@ public final class ProgressionExtras {
   }
 
   private static ItemStack item(final Material material, final String name, final List<String> lore) {
+
     final ItemStack i = new ItemStack(material);
     final ItemMeta m = i.getItemMeta();
     if(m != null) {
@@ -234,9 +236,8 @@ public final class ProgressionExtras {
   public static void unlocks(final Player p, final PlayerData d, final int page) {
 
     final List<ItemStack> items = new ArrayList<>();
-    for(final SlayerTask task : Main.inst.getSlayerLoader().getSlayerTasks()) {
-      items.add(item(d.getLevel() >= task.getRequiredLevel()? Material.BOOK : Material.BARRIER, task.getMobType().getName(),
-                     Arrays.asList(task.getName(), msg("gui-level", "&7Level: ") + task.getRequiredLevel(), msg("monster-xp", "&7Recorded monster XP: ") + read(d.getPlayer()).getLong("monsters." + task.getMobType().getId()))));
+    for(final me.unfear.Slayer.unlock.UnlockService.Unlock u : Main.inst.getUnlocks().all()) {
+      items.add(item(u.allows(p, d)? Material.BOOK : Material.BARRIER, Chat.format(u.name()), Arrays.asList(msg("unlock-category-" + u.category().toLowerCase(java.util.Locale.ROOT), u.category()), msg("gui-level", "&7Level: ") + u.requirement().level(), msg("master-completed", "&7Completed tasks: ") + u.requirement().completed(), u.allows(p, d)? msg("unlock-available", "&aAvailable") : msg("unlock-locked", "&cRequirements not met."))));
     }
     final ChestGui gui = new ChestGui(6, msg("unlocks-title", "Slayer unlocks"));
     gui.setOnGlobalClick(e->e.setCancelled(true));
@@ -245,12 +246,12 @@ public final class ProgressionExtras {
       final int slot = i - page * 45;
       pane.addItem(new GuiItem(items.get(i)), slot % 9, slot / 9);
     }
-      if(page > 0) {
-          pane.addItem(new GuiItem(item(Material.ARROW, msg("previous", "Previous"), Collections.emptyList()), e->unlocks(p, d, page - 1)), 0, 5);
-      }
-      if((page + 1) * 45 < items.size()) {
-          pane.addItem(new GuiItem(item(Material.ARROW, msg("next", "Next"), Collections.emptyList()), e->unlocks(p, d, page + 1)), 8, 5);
-      }
+    if(page > 0) {
+      pane.addItem(new GuiItem(item(Material.ARROW, msg("previous", "Previous"), Collections.emptyList()), e->unlocks(p, d, page - 1)), 0, 5);
+    }
+    if((page + 1) * 45 < items.size()) {
+      pane.addItem(new GuiItem(item(Material.ARROW, msg("next", "Next"), Collections.emptyList()), e->unlocks(p, d, page + 1)), 8, 5);
+    }
     pane.addItem(new GuiItem(item(Material.ARROW, msg("gui-back", "Back"), Collections.emptyList()), e->menu(p, d)), 4, 5);
     gui.addPane(Slot.fromXY(0, 0), pane);
     gui.show(p);

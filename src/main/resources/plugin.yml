@@ -6,8 +6,11 @@ authors:
 api-version: 1.13
 description: Receive slayer tasks from the Slayer Master
 version: 0.6.0
-softdepend: [ MythicMobs, PlaceholderAPI ]
+softdepend: [ MythicMobs, PlaceholderAPI, Citizens ]
 commands:
+  slayermaster:
+    description: Select a Slayer master
+    permission: slayer.open
   slayerprogress:
     description: Slayer progression and XP boosts
     usage: /slayerprogress [boost <player> <multiplier> <minutes>]
@@ -22,7 +25,7 @@ commands:
   slayer:
     description: Open the slayer menu
     permission: slayer.open
-    aliases: [ slayermaster, slayermenu, slayertask ]
+    aliases: [ slayermenu, slayertask ]
   canceltask:
     description: Cancel a players task!
     permission: slayer.canceltask
@@ -47,3 +50,22 @@ commands:
     description: Reload Slayer configs
     permission: slayer.reload
     aliases: [ slayerreload ]
+  slayerassignment:
+    description: Manage assignment preferences and streaks
+    permission: slayer.open
+
+  slayernpc:
+    description: Manage Slayer NPC bindings
+    permission: slayer.npc.admin
+  slayerencounter:
+    description: Browse or summon Slayer encounters
+  slayerarsenal:
+    description: Browse and craft Slayer equipment
+    permission: slayer.open
+permissions:
+  slayer.npc.admin:
+    default: op
+  slayer.encounter.recovery:
+    default: op
+  slayer.arsenal.recovery:
+    default: op

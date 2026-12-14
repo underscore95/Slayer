@@ -8,7 +8,6 @@ import org.bukkit.entity.Player;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map.Entry;
 import java.util.Random;
@@ -17,23 +16,23 @@ import java.util.UUID;
 public class PlayerData {
 
   public static final Random RANDOM = new Random();
-
+  public final me.unfear.Slayer.assignment.AssignmentProfile assignmentProfile = new me.unfear.Slayer.assignment.AssignmentProfile();
   private final UUID player;
   private final HashMap<Integer, Integer> shopItemsPurchased; // shop item id, purchases
   private final HashMap<Integer, Integer> entityKills;
+  private final java.util.Set<String> encounterReceipts = new java.util.HashSet<>();
   private int kills;
-  private SlayerTask currentTask;
+  private me.unfear.Slayer.assignment.SlayerAssignment assignment;
   private int points;
   private long experience;
   private int tasksCompleted;
   private boolean hasSentMessage = false; // this isn't saved intentionally, incase player forgets about the task
-
   public PlayerData(final UUID player, final int kills, final SlayerTask currentTask, final int points, final int tasksCompleted, final HashMap<Integer, Integer> shopItemsPurchased, final HashMap<Integer, Integer> entityKills) {
 
     super();
     this.player = player;
     this.kills = kills;
-    this.currentTask = currentTask;
+    this.assignment = currentTask == null? null : new me.unfear.Slayer.assignment.SlayerAssignment(UUID.randomUUID(), System.currentTimeMillis(), null, currentTask);
     this.points = points;
     this.tasksCompleted = tasksCompleted;
     this.shopItemsPurchased = shopItemsPurchased;
@@ -46,6 +45,68 @@ public class PlayerData {
   public PlayerData(final UUID player) {
 
     this(player, 0, null, 0, 0, new HashMap<>(), new HashMap<>());
+  }
+
+  public me.unfear.Slayer.assignment.SlayerAssignment getAssignment() { return assignment; }
+
+  public void restoreAssignmentIdentity(final UUID id, final long time) {
+
+    if(assignment != null) {
+      assignment = new me.unfear.Slayer.assignment.SlayerAssignment(id, time, assignment.master(), assignment.task());
+    }
+  }
+
+  public String getMasterId() { return assignment == null? null : assignment.master(); }
+
+  public void setMasterId(final String id) {
+    if(assignment != null) assignment = assignment.withMaster(id);
+  }
+
+  public boolean hasEncounterReceipt(UUID id) { return encounterReceipts.contains(id.toString()); }
+
+  public void restoreEncounterReceipts(java.util.List<String> ids) { encounterReceipts.addAll(ids); }
+
+  public void applyEncounterReward(UUID id, long reward, long xp, String source) {
+
+    if(hasEncounterReceipt(id)) {
+      save();
+      return;
+    }
+    final int oldPoints = points;
+    final long oldXp = experience;
+    long target = oldXp;
+    if(xp > 0 && Main.inst.getConfig().getBoolean("progression.enabled", true)) {
+      long boosted = Progression.boosted(this, xp);
+      target = Math.max(oldXp, Math.min(Main.inst.getConfig().getLong("progression.xp-cap", Long.MAX_VALUE), oldXp + Math.min(boosted, Long.MAX_VALUE - oldXp)));
+      if(target != oldXp) {
+        final ExperienceChangeEvent event = new ExperienceChangeEvent(player, oldXp, target, source);
+        Bukkit.getPluginManager().callEvent(event);
+        if(experience != oldXp || points != oldPoints) {
+          throw new IllegalStateException("Player changed during reward event");
+        }
+        if(event.isCancelled()) target = oldXp;
+      }
+    }
+    points = (int)Math.min(Integer.MAX_VALUE, (long)oldPoints + Math.max(0, reward));
+    experience = target;
+    encounterReceipts.add(id.toString());
+    try { save(); } catch(RuntimeException e) {
+      points = oldPoints;
+      experience = oldXp;
+      encounterReceipts.remove(id.toString());
+      throw e;
+    }
+    if(target != oldXp) {
+      ProgressionExtras.changed(this, oldXp, source);
+      final int previous = Progression.curve().getLevel(oldXp);
+      if(previous != getLevel()) {
+        Bukkit.getPluginManager().callEvent(new LevelChangeEvent(player, previous, getLevel()));
+      }
+      final Player online = Bukkit.getPlayer(player);
+      if(online != null && Main.inst.getConfig().getBoolean("progression.auto-milestones", true)) {
+        ProgressionExtras.milestones(online, this);
+      }
+    }
   }
 
   public long getExperience() { return experience; }
@@ -113,14 +174,22 @@ public class PlayerData {
 
   public SlayerTask getCurrentTask() {
 
-    return currentTask;
+    return assignment == null? null : assignment.task();
   }
 
   public void setCurrentTask(final SlayerTask currentTask) {
 
-    this.currentTask = currentTask;
+    this.assignment = currentTask == null? null : new me.unfear.Slayer.assignment.SlayerAssignment(UUID.randomUUID(), System.currentTimeMillis(), null, currentTask);
     this.setKills(0);
     this.hasSentMessage = false;
+  }
+
+  public void extendAssignment(final int extra) {
+
+    final SlayerTask old = getCurrentTask();
+    final SlayerTask next = new SlayerTask(old.getId(), old.getMobType(), Math.addExact(old.getKills(), extra), old.getName(), new java.util.ArrayList<>(old.getDescription()), old.getReward());
+    next.configureExperience(old.getRequiredLevel(), old.getExperiencePerKill(), old.getCompletionExperience());
+    assignment = assignment.withTask(next);
   }
 
   public boolean completedCurrentTask() {
@@ -162,8 +231,8 @@ public class PlayerData {
 
   public int getReward() {
 
-    if(currentTask == null) { return 0; }
-    return currentTask.getReward();
+    if(getCurrentTask() == null) { return 0; }
+    return getCurrentTask().getReward();
   }
 
   public void save() {
@@ -176,9 +245,25 @@ public class PlayerData {
 
     config.set("kills", kills);
     config.set("current-task", getCurrentTaskId());
+    final SlayerTask currentTask = getCurrentTask();
+    if(currentTask != null) {
+      config.set("assignment.id", assignment.id().toString());
+      config.set("assignment.assigned-at", assignment.assignedAt());
+      config.set("assignment.master", getMasterId());
+      config.set("assignment.mob", currentTask.getMobType().getId());
+      config.set("assignment.kills", currentTask.getKills());
+      config.set("assignment.name", currentTask.getName());
+      config.set("assignment.description", currentTask.getDescription());
+      config.set("assignment.reward", currentTask.getReward());
+      config.set("assignment.level", currentTask.getRequiredLevel());
+      config.set("assignment.kill-xp", currentTask.getExperiencePerKill());
+      config.set("assignment.completion-xp", currentTask.getCompletionExperience());
+    }
+    config.set("encounter-receipts", new java.util.ArrayList<>(encounterReceipts));
     config.set("points", points);
     config.set("slayer-experience", experience);
     config.set("tasks-completed", tasksCompleted);
+    assignmentProfile.write(config);
 
     for(final Entry<Integer, Integer> entry : shopItemsPurchased.entrySet()) {
       config.set("shop-items-purchased." + entry.getKey(), entry.getValue());
@@ -193,6 +278,9 @@ public class PlayerData {
       java.nio.file.Files.createDirectories(file.toPath().getParent());
       temp = java.nio.file.Files.createTempFile(file.toPath().getParent(), "player-", ".tmp");
       config.save(temp.toFile());
+      try(var channel = java.nio.channels.FileChannel.open(temp, java.nio.file.StandardOpenOption.WRITE)) {
+        channel.force(true);
+      }
       try {
         java.nio.file.Files.move(temp, file.toPath(), java.nio.file.StandardCopyOption.ATOMIC_MOVE, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
       } catch(final java.nio.file.AtomicMoveNotSupportedException e) {
@@ -207,21 +295,8 @@ public class PlayerData {
 
   public void receiveTask(final Player player) {
 
-    final ArrayList<SlayerTask> tasks = new ArrayList<>(Main.inst.getSlayerLoader().getSlayerTasks());
-    if(Main.inst.getConfig().getBoolean("progression.enabled", true)) {
-      tasks.removeIf(task->task.getRequiredLevel() > getLevel());
-    }
-    if(tasks.isEmpty()) {
-      player.sendMessage(Progression.message("no-eligible-tasks", "&cNo eligible Slayer tasks are available."));
-      return;
-    }
-    int i = -1;
-    while(i == -1 || (tasks.get(i) == this.currentTask && tasks.size() > 1)) {
-      i = RANDOM.nextInt(tasks.size()); // so the player doesn't get the same task 2x in a row
-    }
-    final SlayerTask task = tasks.get(i);
-    this.setCurrentTask(task);
-
-    player.sendMessage(Main.inst.getLanguage().slayerTask(task.getKills(), task.getMobType().getName()));
+    if(Main.inst.getMasters().get("default") != null) {
+      Main.inst.getMasters().assign(player, this, "default");
+    } else { me.unfear.Slayer.master.MasterMenu.open(player, 0); }
   }
 }

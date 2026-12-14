@@ -264,7 +264,16 @@ public class SlayerLoader {
 
       final Integer kills = dataConfig.getInt("kills");
       SlayerTask slayerTask = getSlayerTask(dataConfig.getInt("current-task"));
-      if(!dataConfig.isSet("current-task")) { slayerTask = null; }
+      if(!dataConfig.isSet("current-task")) {
+        slayerTask = null;
+      } else if(dataConfig.isConfigurationSection("assignment")) {
+        final MobType mob = Main.inst.getMobTypeLoader().getMobType(dataConfig.getInt("assignment.mob"));
+        if(mob == null) {
+          throw new IllegalStateException("Missing mob for saved assignment: " + uuid);
+        }
+        slayerTask = new SlayerTask(dataConfig.getInt("current-task"), mob, dataConfig.getInt("assignment.kills"), dataConfig.getString("assignment.name"), new ArrayList<>(dataConfig.getStringList("assignment.description")), dataConfig.getInt("assignment.reward"));
+        slayerTask.configureExperience(dataConfig.getInt("assignment.level", 1), dataConfig.getLong("assignment.kill-xp"), dataConfig.getLong("assignment.completion-xp"));
+      }
       final Integer points = dataConfig.getInt("points");
       final Integer tasksCompleted = dataConfig.getInt("tasks-completed");
 
@@ -311,6 +320,18 @@ public class SlayerLoader {
       final PlayerData data = new PlayerData(uuid, kills, slayerTask, points, tasksCompleted, shopItemsPurchased,
                                              entityKills);
       data.setExperience(dataConfig.getLong("slayer-experience", 0));
+      data.restoreEncounterReceipts(dataConfig.getStringList("encounter-receipts"));
+      data.setMasterId(dataConfig.getString("assignment.master"));
+      if(slayerTask != null) {
+        java.util.UUID assignmentId;
+        try {
+          assignmentId = java.util.UUID.fromString(dataConfig.getString("assignment.id", ""));
+        } catch(final IllegalArgumentException e) {
+          assignmentId = java.util.UUID.nameUUIDFromBytes((uuid + ":legacy:" + slayerTask.getId()).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        }
+        data.restoreAssignmentIdentity(assignmentId, dataConfig.getLong("assignment.assigned-at", 0));
+      }
+      data.assignmentProfile.read(dataConfig);
       this.playerData.add(data);
       return data;
     }

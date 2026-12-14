@@ -42,12 +42,29 @@ public class SlayerPlaceholderExpansion extends PlaceholderExpansion {
 
     params = params.toLowerCase();
 
+    if(params.startsWith("arsenal_")) {
+      return Main.inst.getArsenal() == null? null : Main.inst.getArsenal().placeholder(player, params);
+    }
+
+    if(params.startsWith("encounter_") || params.startsWith("boss_assignment_")) {
+      return Main.inst.getEncounters() == null? null : Main.inst.getEncounters().placeholder(player.getUniqueId(), params);
+    }
+
     final PlayerData data = Main.inst.getSlayerLoader().getPlayerData(player.getUniqueId());
     final SlayerTask task = data.getCurrentTask();
 
     final String progression = me.unfear.Slayer.ProgressionExtras.placeholder(data, params);
     if(progression != null) return progression;
+    if(params.startsWith("reputation_")) {
+      return String.valueOf(data.assignmentProfile.reputation.getOrDefault(params.substring(11), 0));
+    }
     switch(params) {
+      case "streak":
+        return String.valueOf(data.assignmentProfile.streak);
+      case "longest_streak":
+        return String.valueOf(data.assignmentProfile.longest);
+      case "current_master":
+        return data.getMasterId() == null? "" : data.getMasterId();
       case "points":
         return String.valueOf(data.getPoints());
       case "tasks_completed":
