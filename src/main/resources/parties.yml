@@ -1,0 +1,7 @@
+enabled: true
+maximum-size: 5
+invitation-seconds: 120
+
+# Zero disables level restrictions.
+maximum-level-difference: 0
+friendly-fire: true

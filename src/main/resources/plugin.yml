@@ -62,7 +62,12 @@ commands:
   slayerarsenal:
     description: Browse and craft Slayer equipment
     permission: slayer.open
+  slayerparty:
+    description: Manage Slayer parties
+    permission: slayer.party
 permissions:
+  slayer.party:
+    default: true
   slayer.npc.admin:
     default: op
   slayer.encounter.recovery:

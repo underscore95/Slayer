@@ -148,6 +148,13 @@ public class SlayerMenu {
     arsenalMeta.setDisplayName(me.unfear.Slayer.Progression.message("arsenal-ui-title", "Slayer Arsenal"));
     arsenal.setItemMeta(arsenalMeta);
     main.addItem(new GuiItem(arsenal, e->Bukkit.getScheduler().runTask(Main.inst, ()->Main.inst.getArsenal().open(player))), 4, 0);
+    if(Main.inst.getParties().available(player)) {
+      final ItemStack party = new ItemStack(Material.PLAYER_HEAD);
+      final ItemMeta meta = party.getItemMeta();
+      meta.setDisplayName(me.unfear.Slayer.Progression.message("party-ui-home", "Slayer Parties"));
+      party.setItemMeta(meta);
+      main.addItem(new GuiItem(party, e->Bukkit.getScheduler().runTask(Main.inst, ()->Main.inst.getParties().open(player))), 7, 0);
+    }
     gui.addPane(Slot.fromXY(0, 0), main);
 
     return gui;

@@ -16,6 +16,9 @@ public class SlayerCommand implements CommandExecutor {
 
   public boolean onCommand(@NotNull final CommandSender sender, @NotNull final Command cmd, @NotNull final String label, @NotNull final String[] args) {
 
+    if(args.length > 0 && args[0].equalsIgnoreCase("party")) {
+      return Main.inst.getParties().onCommand(sender, cmd, label, java.util.Arrays.copyOfRange(args, 1, args.length));
+    }
     Player target = null;
     if(sender instanceof Player) target = (Player)sender;
 

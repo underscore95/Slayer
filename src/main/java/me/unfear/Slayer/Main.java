@@ -31,6 +31,7 @@ public class Main extends JavaPlugin {
   private final me.unfear.Slayer.npc.NpcRegistry npcs = new me.unfear.Slayer.npc.NpcRegistry();
   private me.unfear.Slayer.encounter.EncounterService encounters;
   private me.unfear.Slayer.arsenal.ArsenalService arsenal;
+  private me.unfear.Slayer.united.PartyService parties;
   private MobTypeLoader mobTypeLoader;
   private SlayerLoader slayerLoader;
   private Language language;
@@ -38,6 +39,8 @@ public class Main extends JavaPlugin {
   public me.unfear.Slayer.encounter.EncounterService getEncounters() { return encounters; }
 
   public me.unfear.Slayer.arsenal.ArsenalService getArsenal() { return arsenal; }
+
+  public me.unfear.Slayer.united.PartyService getParties() { return parties; }
 
   public me.unfear.Slayer.unlock.UnlockService getUnlocks() { return unlocks; }
 
@@ -90,6 +93,10 @@ public class Main extends JavaPlugin {
       }
     }, this);
 
+    parties = new me.unfear.Slayer.united.PartyService(this);
+    getServer().getPluginManager().registerEvents(parties, this);
+    getServer().getPluginManager().registerEvents(new me.unfear.Slayer.united.PartyMenu(), this);
+    Objects.requireNonNull(getCommand("slayerparty")).setExecutor(parties);
     Objects.requireNonNull(getCommand("slayer")).setExecutor(new SlayerCommand());
     Objects.requireNonNull(getCommand("canceltask")).setExecutor(new CancelTaskCommand());
     Objects.requireNonNull(getCommand("collectrewards")).setExecutor(new CollectRewardCommand());
