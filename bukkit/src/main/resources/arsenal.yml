@@ -1,0 +1,106 @@
+schema-version: 1
+upgrades:
+  preserve-properties: true
+equipment:
+  hunter-blade:
+    name: '&aHunter Blade'
+    material: IRON_SWORD
+    slot: HAND
+    required-level: 10
+    damage-bonus: 0.10
+    ingredients:
+      IRON_INGOT: 16
+      STICK: 2
+  slayer-helmet:
+    name: '&5Slayer Helmet'
+    material: DIAMOND_HELMET
+    slot: HEAD
+    required-level: 35
+    required-tasks-completed: 20
+    damage-bonus: 0.10
+    xp-bonus: 0.10
+    ingredients:
+      DIAMOND: 8
+      IRON_INGOT: 16
+  dread-blade:
+    modifiers:
+      boss:
+        dread-hunter: {damage: 0.25, xp: 0.15}
+      superior:
+        "*": {damage: 0.10, xp: 0.05}
+    name: '&cDread Blade'
+    material: NETHERITE_SWORD
+    slot: HAND
+    required-level: 60
+    required-encounter-kills:
+      dread-hunter: 10
+    damage-bonus: 0.25
+    xp-bonus: 0.15
+    ingredients:
+      NETHERITE_INGOT: 2
+      DIAMOND: 8
+  reinforced-slayer-helmet:
+    name: '&dReinforced Slayer Helmet'
+    material: NETHERITE_HELMET
+    slot: HEAD
+    upgrade-from: slayer-helmet
+    required-level: 55
+    required-tasks-completed: 40
+    damage-bonus: 0.15
+    xp-bonus: 0.15
+    ingredients:
+      NETHERITE_INGOT: 1
+    components:
+      superior-essence: 4
+  dread-helmet:
+    name: '&cDread Slayer Helmet'
+    material: NETHERITE_HELMET
+    slot: HEAD
+    upgrade-from: reinforced-slayer-helmet
+    required-level: 75
+    required-encounter-kills:
+      dread-hunter: 15
+    damage-bonus: 0.20
+    xp-bonus: 0.20
+    ingredients:
+      DIAMOND: 8
+    components:
+      dread-core: 3
+  dread-chestplate:
+    name: '&cDread Chestplate'
+    material: NETHERITE_CHESTPLATE
+    slot: CHEST
+    required-level: 75
+    ingredients:
+      NETHERITE_INGOT: 4
+    components:
+      dread-core: 3
+    modifiers:
+      boss:
+        '*': {damage: 0.10, xp: 0.05}
+  hunter-bow:
+    name: '&aHunter Bow'
+    material: BOW
+    slot: HAND
+    required-level: 15
+    damage-bonus: 0.10
+    ingredients:
+      STRING: 6
+      STICK: 6
+components:
+  superior-essence:
+    material: AMETHYST_SHARD
+    name: '&5Superior Essence'
+  dread-core:
+    material: ECHO_SHARD
+    name: '&cDread Core'
+combat:
+  stacking: additive
+  damage-cap: 2.0
+  xp-cap: 2.0
+armor-sets:
+  dread-armor:
+    pieces: [dread-helmet, dread-chestplate]
+    modifiers:
+      boss:
+        '*': {damage: 0.10, xp: 0.05}

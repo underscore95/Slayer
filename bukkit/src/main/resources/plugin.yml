@@ -1,0 +1,79 @@
+main: me.unfear.Slayer.Main
+name: Slayer
+authors:
+  - unfear
+  - creatorfromhell
+api-version: 1.13
+description: Receive slayer tasks from the Slayer Master
+version: ${project.version}
+softdepend: [ MythicMobs, PlaceholderAPI, Citizens ]
+commands:
+  slayermaster:
+    description: Select a Slayer master
+    permission: slayer.open
+  slayerprogress:
+    description: Slayer progression and XP boosts
+    usage: /slayerprogress [boost <player> <multiplier> <minutes>]
+  slayerxp:
+    description: Manage Slayer experience
+    usage: /slayerxp <give|take|set|reset|info|thresholds> [player] [amount]
+    permission: slayer.progression.admin
+  slayerlevel:
+    description: Manage Slayer levels
+    usage: /slayerlevel <set|info|thresholds> [player] [level]
+    permission: slayer.progression.admin
+  slayer:
+    description: Open the slayer menu
+    permission: slayer.open
+    aliases: [ slayermenu, slayertask ]
+  canceltask:
+    description: Cancel a players task!
+    permission: slayer.canceltask
+    aliases: [ cancelslayertask, slayercancel ]
+  collectrewards:
+    description: Collect rewards remotely
+    permission: slayer.collectreward
+    aliases: [ slayercollectreward, slayerclaimreward, collectreward ]
+  slayerbuy:
+    description: Buy items remotely
+    permission: slayer.buy
+    aliases: [ slayerpurchase, slayershopbuy ]
+  starttask:
+    description: Start a slayer task
+    permission: slayer.startask
+    aliases: [ slayerreceivetask ]
+  givepoints:
+    description: Give slayer points to someone
+    permission: slayer.givepoints
+    aliases: [ slayergivepoints, giveslayerpoints ]
+  reloadslayer:
+    description: Reload Slayer configs
+    permission: slayer.reload
+    aliases: [ slayerreload ]
+  slayerassignment:
+    description: Manage assignment preferences and streaks
+    permission: slayer.open
+
+  slayernpc:
+    description: Manage Slayer NPC bindings
+    permission: slayer.npc.admin
+  slayerencounter:
+    description: Browse or summon Slayer encounters
+  slayerarsenal:
+    description: Browse and craft Slayer equipment
+    permission: slayer.open
+  slayercoop:
+    description: Manage shared Slayer objectives
+    permission: slayer.party
+  slayerparty:
+    description: Manage Slayer parties
+    permission: slayer.party
+permissions:
+  slayer.party:
+    default: true
+  slayer.npc.admin:
+    default: op
+  slayer.encounter.recovery:
+    default: op
+  slayer.arsenal.recovery:
+    default: op

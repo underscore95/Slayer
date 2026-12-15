@@ -1,0 +1,50 @@
+# Chance is a fraction from 0 to 1. Task -1 matches any task.
+# Drops use MATERIAL:amount:chance. Bosses are summoned by /slayerencounter <id>.
+encounters:
+  superior-zombie:
+    enabled: true
+    boss: false
+    name: '&5Superior Zombie'
+    entity: ZOMBIE
+    task: -1
+    required-level: 15
+    chance: 0.01
+    health: 80
+    damage: 8
+    xp: 250
+    points: 10
+    duration-seconds: 180
+    cooldown-seconds: 60
+    drops: ['IRON_INGOT:2:0.5', 'DIAMOND:1:0.05', '@superior-essence:1:0.75']
+  dread-hunter:
+    enabled: true
+    boss: true
+    name: '&cDread Hunter'
+    entity: WITHER_SKELETON
+    required-level: 50
+    required-tasks-completed: 25
+    health: 200
+    damage: 12
+    xp: 1500
+    points: 50
+    duration-seconds: 300
+    cooldown-seconds: 600
+    drops: ['DIAMOND:2:0.5', 'NETHERITE_SCRAP:1:0.05', '@dread-core:1:0.5']
+    phases:
+      warning:
+        health-below: 0.5
+        ability: message
+        message: '&cThe Dread Hunter refuses to surrender!'
+      recovery:
+        health-below: 0.25
+        ability: heal
+        amount: 20
+    summon-cost: 0
+    assignment-kills: 3
+    assignment-reward: 100
+    # Optional arena: world, x, y, z, radius. Omit to allow any world.
+    recurring:
+      strike:
+        ability: strike
+        interval-seconds: 15
+        damage: 4
