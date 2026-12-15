@@ -61,7 +61,7 @@ public class SlayerShopMenu {
           lore.addAll(Main.inst.getUnlocks().details("slayer:shop/" + shopItem.id(), data));
           if (!Main.inst.getUnlocks().allows("slayer:shop/" + shopItem.id(), player, data))
             lore.add(
-                me.unfear.Slayer.Progression.message("unlock-locked", "&cRequirements not met."));
+                me.unfear.Slayer.Language.message("UNLOCKS.LOCKED", "&cRequirements not met."));
           meta.setLore(lore);
         }
         item.setItemMeta(meta);
@@ -122,7 +122,7 @@ public class SlayerShopMenu {
             6,
             master == null
                 ? Main.inst.getLanguage().shopGuiTitle()
-                : me.unfear.Slayer.Progression.message("master-shop-title", "Master Shop: ")
+                : me.unfear.Slayer.Language.message("MASTERS.SHOP_TITLE", "Master Shop: ")
                     + master);
 
     gui.setOnGlobalClick(event -> event.setCancelled(true));
@@ -164,7 +164,7 @@ public class SlayerShopMenu {
           // can player afford this item?
           if (!Main.inst.getUnlocks().allows("slayer:shop/" + id, player, data)) {
             player.sendMessage(
-                me.unfear.Slayer.Progression.message("unlock-locked", "&cRequirements not met."));
+                me.unfear.Slayer.Language.message("UNLOCKS.LOCKED", "&cRequirements not met."));
             return;
           }
           if (data.getPoints() < shopItem.cost()) return;

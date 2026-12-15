@@ -56,272 +56,310 @@ REWARD_GUI_BACK_LORE: "&7Go back to the &4Slayer Master"
 
 # Action Bar
 ACTION_BAR: "&cSlayer Progress: &4%kills% &8/ &4%required%"
-# Progression messages. Existing installations may merge this section.
+
+# Feature-specific messages
+
+ARSENAL:
+  PARENT: "&7Upgrade from: "
+  MISSING_PARENT: "&cMissing prerequisite equipment in inventory."
+  MISSING_COMPONENT: "&cMissing Slayer crafting components."
+  PLAYER: "&cPlayers only."
+  UNLOCKED: "&aUnlocked"
+  LOCKED: "&cLocked"
+  USAGE: "&7/slayerarsenal info <id> | craft <id> | upgrade <id>"
+  UNKNOWN: "&cUnknown equipment."
+  BONUSES: "&7Damage / XP bonus: %damage% / %xp%"
+  INGREDIENTS: "&cMissing plain crafting materials."
+  CRAFTED: "&aEquipment crafted."
+  BUSY: "&cCrafting already in progress."
+  CANCELLED: "&cCrafting cancelled."
+  CHANGED: "&cCrafting state changed. Try again."
+  FAILED: "&cCrafting failed. Check your inventory."
+  PENDING: "&cPending Arsenal transaction. Contact staff."
+  DENIED: "&cPermission denied."
+  RECOVERY_USAGE: "&7/slayerarsenal recovery <player UUID> <inspect|commit|discard>"
+  NO_PENDING: "&cNo available pending transaction."
+  ALREADY_RECORDED: "&cCollection already recorded; use commit."
+  RESOLVED: "&aTransaction resolved."
+  SPACE: "&cFree inventory space first."
+
+ARSENAL_DIAGNOSTICS:
+  CONFIG: "Arsenal configuration rejected: %detail%"
+  MIGRATION: "Arsenal migration rejected: %detail%"
+  COMPONENT: "Invalid Arsenal component: %detail%"
+  EQUIPMENT: "Invalid Arsenal equipment: %detail%"
+  SET: "Invalid Arsenal armor set: %detail%"
+  MODIFIER: "Invalid Arsenal modifier: %detail%"
+  CALLBACK: "Arsenal modifier failed: %detail%"
+  CRAFT: "Arsenal crafting failed: %detail%"
+  RECOVERY: "Arsenal recovery failed: %detail%"
+  BACKGROUND: "Arsenal background save failed"
+  PRUNE: "Arsenal receipt cleanup skipped: %detail%"
+  SAVE: "Arsenal collection save failed: %detail%"
+
+ARSENAL_GUI:
+  PARENT_LINK_NAME: "Previous tier"
+  CHILDREN_NAME: "Next tiers"
+  TITLE: "Slayer Arsenal"
+  ALL_NAME: "All equipment"
+  WEAPONS_NAME: "Weapons"
+  ARMOR_NAME: "Armor"
+  COMPONENTS_NAME: "Components"
+  UPGRADES_NAME: "Upgrades"
+  SETS_NAME: "Armor sets"
+  COLLECTION_NAME: "Collection log"
+  BONUSES_NAME: "Combat bonuses"
+  UNLOCKED: "&aUnlocked"
+  LOCKED: "&cLocked"
+  ACTIVE: "&aActive"
+  INACTIVE: "&cInactive"
+  EFFECT: "&7%scope% / %target%: +%damage% damage, +%xp% XP"
+  PARENT: "&7Prerequisite: "
+  PROVIDER: "&cItem provider unavailable"
+  ACQUIRED: "&7Acquired: "
+  UPGRADED: "&7Upgraded: "
+  PREVIOUS_NAME: "Previous"
+  NEXT_NAME: "Next"
+  PAGE: "Page "
+  DISCOVERED: "Discovered: "
+  BACK_NAME: "Back"
+  CONFIRM_TITLE: "Confirm Arsenal transaction"
+  PREVIEW_TITLE: "Equipment preview"
+  MORE: "More details: /slayerarsenal info "
+  CONFIRM_NAME: "Confirm"
+  CRAFT_NAME: "Craft"
+  UPGRADE_NAME: "Upgrade"
+  RECOVERY_STATE: "&7Inventory comparison: "
+  RECOVERY_RECORD: "&7Pending transaction: "
+
+ASSIGNMENTS:
+  NO_ELIGIBLE_TASKS: "&cNo eligible Slayer tasks are available."
+  INFO: "&7Streak / best / block slots:"
+  USAGE: "&7/slayerassignment <skip|block|unblock|prefer|unprefer|extend|reputation> [task ID]"
+  SUCCESS: "&aAssignment updated."
+  FAILED: "&cAction unavailable. Check task status, points and limits."
+  TITLE: "Assignments"
+  BLOCK_CLICK: "&7Left: block/unblock"
+  PREFER_CLICK: "&7Right: prefer/unprefer"
+  SKIP: "Skip assignment"
+  EXTEND: "Extend assignment"
+  REPUTATION: "Master reputation"
+  CONFIRM: "Confirm action"
+
+COMMANDS:
+  CANCEL_DISABLED: "&cCancelling tasks is disabled in the config.yml!"
+  COMMAND_DENIED: "&cYou do not have permission to use this command."
+  GIVEPOINTSCOMMAND_1: "&cInvalid usage! /givepoints <amount> <player> [-s]"
+  GIVEPOINTSCOMMAND_2: "&cThat isn't an integer!"
+  GIVEPOINTSCOMMAND_3: "&cThat player is offline!"
+  OPENED_MENU: "&7Opened the Slayer menu for &e%player%"
+  PLAYER_OFFLINE: "&c%player% is offline!"
+  POINTS_UPDATED: "&c%player% &7now has &2%points% Slayer Points&7."
+  RELOADED: "&aReloaded Slayer config!"
+  SLAYERCOMMAND_1: "&cYou need the permission slayer.openothers to do this!"
+  SLAYERCOMMAND_2: "&c/slayer [<player>] [-s]"
+  USAGE_SLAYERLEVEL: "&c/slayerlevel <set|info|thresholds> [player] [level]"
+  USAGE_SLAYERPROGRESS: "&c/slayerprogress [boost <player> <multiplier> <minutes> | resolve <uuid> <level> <retry|skip>]"
+  USAGE_SLAYERXP: "&c/slayerxp <give|take|set|reset|info|thresholds> [player] [amount]"
+
+COOPERATIVE_ASSIGNMENTS:
+  COMPLETE: "&aShared objective complete. Leader may close it."
+  UNAVAILABLE: "&cCooperative storage unavailable."
+  NO_PARTY: "&cJoin a party first."
+  NONE: "&7No shared objective."
+  STATUS: "&aTask %task%: %kills%/%required%"
+  LEADER: "&cOnly the leader may do this."
+  STARTED: "&aShared objective started."
+  CLOSED: "&aShared objective closed."
+  USAGE: "&7/slayercoop start <task-id> | status | abandon | close"
+  FAILED: "&cCannot change shared objective. Check readiness, eligibility and storage."
+
+ENCOUNTERS:
+  ARENA_PRIVATE: "&cThis arena is private."
+  ASSIGNMENT_LINE: "%id%: %kills%/%target%"
+  SPAWN: "&cA Slayer encounter has appeared!"
+  INVENTORY_FULL: "&eFree inventory space to receive your encounter reward."
+  VICTORY: "&aSlayer encounter defeated!"
+  UNAVAILABLE: "&cEncounter unavailable."
+  BOSS_ASSIGNMENT_START: "&aBoss assignment accepted!"
+  REWARD_PENDING: "&cAn encounter reward is awaiting recovery."
+  NONE: "None"
+  PHASE_DEFAULT: "&cThe encounter grows stronger!"
+  STAT_LINE: "%id%: %count%"
+
+ENCOUNTER_DIAGNOSTICS:
+  ARENA_CLEANUP_FAILED: "Arena cleanup failed: "
+  INVALID_ENCOUNTER: "Invalid encounter "
+  PROVIDER_FAILED: "Provider failed: "
+  ENCOUNTER_SPAWN_FAILED: "Encounter spawn failed: "
+  INVALID_ENCOUNTER_MILESTONE: "Invalid encounter milestone: "
+  INVALID_ENCOUNTER_DROP: "Invalid encounter drop: "
+  ENCOUNTER_REWARD_REQUIRES_RECOVERY: "Encounter reward requires recovery: "
+  CANNOT_INSPECT_REWARD_JOURNAL: "Cannot inspect reward journal: "
+  ARENA_RESPAWN_RECOVERY: "Arena respawn recovery: "
+  REWARD_RECOVERY: "Reward recovery: "
+  ABILITY_FAILED: "Ability failed: "
+  SLAYER_ARENA_RETURN_PENDING: "Slayer arena return pending: "
+  SLAYER_PRIVATE_ARENA_CLEANUP_DEFERRED: "Slayer private arena cleanup deferred: "
+
+ENCOUNTER_GUI:
+  BROWSE_TITLE: "Slayer Encounters"
+  COLLECTION_TITLE: "Encounter Collection"
+  KILLS: "&7Kills: "
+  UNLOCKED: "&aUnlocked"
+  LOCKED: "&cLocked"
+  REQUIRED_KILLS: "&7Required kills: "
+  COST: "&7Summon cost: "
+  REWARD: "&7XP / points: "
+  COOLDOWN: "&7Cooldown (seconds): "
+  PREVIOUS_NAME: "&ePrevious"
+  NEXT_NAME: "&eNext"
+  ASSIGNMENT_NAME: "&eBoss assignment"
+  SUMMON_NAME: "&cSummon boss"
+  ACCEPT_NAME: "&aAccept assignment"
+  BONUS: "&7Bonus: "
+  BACK_NAME: "&eBack"
+  ABANDON_NAME: "&cConfirm abandonment"
+
+ENCOUNTER_RECOVERY:
+  ENTRY: "%id% %owner% step=%step% %state%"
+  RESOLVED: "&aReward resolution recorded: %id%"
+  FAILED: "&cReward recovery failed: %error%"
+
+ENCOUNTER_REQUIREMENTS:
+  UNKNOWN: "&cUnknown or disabled boss."
+  LEVEL: "&cRequired Slayer level: %level%."
+  TASKS: "&cRequired completed assignments: %tasks%."
+  REQUIREMENTS: "&cOther unlock or assignment requirements are unmet."
+  REWARD: "&cPending encounter rewards must be resolved."
+  RETURN: "&cPending arena return must be resolved."
+  ACTIVE: "&cYou already have an active encounter."
+  CAPACITY: "&cServer encounter capacity reached."
+  COOLDOWN: "&cWait %seconds% seconds."
+  DIFFICULTY: "&cEncounters cannot spawn in this world difficulty."
+  POINTS: "&cInsufficient Slayer points."
+  ARENA: "&cYou must be inside the configured arena."
+  PROVIDER: "&cEncounter or arena provider unavailable."
+  SPAWN: "&cSpawn failed or was cancelled; check the console."
+  READY: "&aPreflight checks passed."
+  RESET: "&aCooldown reset queued for persistence."
+  UNKNOWN_PLAYER: "&cPlayer not online."
+
+GENERAL:
+  NEXT: "Next"
+  NO_TASK: "None"
+  PLACEHOLDER_UNAVAILABLE: "N/A"
+  PREVIOUS: "Previous"
+
+MASTERS:
+  TIER: "&7Reputation tier: "
+  SHOP_HINT: "&7Right-click to open shop"
+  SHOP_TITLE: "Master Shop: "
+  TITLE: "Slayer Masters"
+  LOCKED: "&cThis master is unavailable."
+  PLAYER_ONLY: "&cPlayers only."
+  COMPLETED: "&7Completed tasks: "
+  XP: "&7XP multiplier: "
+  POINTS: "&7Points multiplier: "
+
+NPCS:
+  USAGE: "&7/slayernpc <providers|bind|unbind|convert|unbind-target> [arguments]"
+  PLAYER_ONLY: "&cThis command requires a player."
+  NO_TARGET: "&cLook at a non-player living entity within six blocks."
+  SUCCESS: "&aBinding updated."
+  FAILED: "&cInvalid binding."
+
+PARTIES:
+  BUSY: "&cParty action already in progress."
+  CANCELLED: "&cParty action cancelled."
+  DENIED: "&cParty access denied."
+  DISABLED: "&cParties unavailable."
+  HELP: "&e/slayer party create|invite|accept|decline|join|leave|kick|promote|public|private|ready|browse|disband"
+  FAILED: "&cParty action failed."
+  SUCCESS: "&aParty action completed."
+  LEADER: "&7Leader: "
+  READY_SUFFIX: " &a[ready]"
+  INVITED: "&eParty invitation from %player%. /slayer party accept %player%"
+
+PARTY_GUI:
+  READY: "&aReady"
+  NOT_READY: "&7Not ready"
+  LEADER: "&6Leader"
+  MEMBER: "&7Member"
+  CREATE_NAME: "&aCreate party"
+  BROWSE_NAME: "Public parties"
+  INBOX_NAME: "Invitations"
+  MEMBERS_NAME: "Members"
+  LEAVE_NAME: "Leave party"
+  INVITE_NAME: "Invite player"
+  PUBLIC: "Public"
+  PRIVATE: "Private"
+  DISBAND_NAME: "Disband party"
+  PREVIOUS_NAME: "Previous"
+  NEXT_NAME: "Next"
+  BACK_NAME: "Back"
+  ACCEPT_NAME: "Accept"
+  DECLINE_NAME: "Decline"
+  PROMOTE_NAME: "Transfer leadership"
+  KICK_NAME: "Remove member"
+  CONFIRM_NAME: "Confirm party action"
+  CANCEL_NAME: "Cancel"
+  HOME: "Slayer Parties"
+
 PROGRESSION:
-  coop-complete: '&aShared objective complete. Leader may close it.'
-  coop-unavailable: '&cCooperative storage unavailable.'
-  coop-no-party: '&cJoin a party first.'
-  coop-none: '&7No shared objective.'
-  coop-status: '&aTask %task%: %kills%/%required%'
-  coop-leader: '&cOnly the leader may do this.'
-  coop-started: '&aShared objective started.'
-  coop-closed: '&aShared objective closed.'
-  coop-usage: '&7/slayercoop start <task-id> | status | abandon | close'
-  coop-failed: '&cCannot change shared objective. Check readiness, eligibility and storage.'
-  encounter-block-unknown: '&cUnknown or disabled boss.'
-  encounter-block-level: '&cRequired Slayer level: %level%.'
-  encounter-block-tasks: '&cRequired completed assignments: %tasks%.'
-  encounter-block-requirements: '&cOther unlock or assignment requirements are unmet.'
-  encounter-block-reward: '&cPending encounter rewards must be resolved.'
-  encounter-block-return: '&cPending arena return must be resolved.'
-  encounter-block-active: '&cYou already have an active encounter.'
-  encounter-block-capacity: '&cServer encounter capacity reached.'
-  encounter-block-cooldown: '&cWait %seconds% seconds.'
-  encounter-block-difficulty: '&cEncounters cannot spawn in this world difficulty.'
-  encounter-block-points: '&cInsufficient Slayer points.'
-  encounter-block-arena: '&cYou must be inside the configured arena.'
-  encounter-block-provider: '&cEncounter or arena provider unavailable.'
-  encounter-block-spawn: '&cSpawn failed or was cancelled; check the console.'
-  encounter-block-ready: '&aPreflight checks passed.'
-  encounter-block-reset: '&aCooldown reset queued for persistence.'
-  encounter-block-unknown-player: '&cPlayer not online.'
-  arsenal-ui-parent-link: "Previous tier"
-  arsenal-ui-children: "Next tiers"
-  arsenal-ui-title: "Slayer Arsenal"
-  arsenal-ui-all: "All equipment"
-  arsenal-ui-weapons: "Weapons"
-  arsenal-ui-armor: "Armor"
-  arsenal-ui-components: "Components"
-  arsenal-ui-upgrades: "Upgrades"
-  arsenal-ui-sets: "Armor sets"
-  arsenal-ui-collection: "Collection log"
-  arsenal-ui-bonuses: "Combat bonuses"
-  arsenal-ui-unlocked: "&aUnlocked"
-  arsenal-ui-locked: "&cLocked"
-  arsenal-ui-active: "&aActive"
-  arsenal-ui-inactive: "&cInactive"
-  arsenal-ui-effect: "&7%scope% / %target%: +%damage% damage, +%xp% XP"
-  arsenal-ui-parent: "&7Prerequisite: "
-  arsenal-ui-provider: "&cItem provider unavailable"
-  arsenal-ui-acquired: "&7Acquired: "
-  arsenal-ui-upgraded: "&7Upgraded: "
-  arsenal-ui-previous: "Previous"
-  arsenal-ui-next: "Next"
-  arsenal-ui-page: "Page "
-  arsenal-ui-discovered: "Discovered: "
-  arsenal-ui-back: "Back"
-  arsenal-ui-confirm-title: "Confirm Arsenal transaction"
-  arsenal-ui-preview-title: "Equipment preview"
-  arsenal-ui-more: "More details: /slayerarsenal info "
-  arsenal-ui-confirm: "Confirm"
-  arsenal-ui-craft: "Craft"
-  arsenal-ui-upgrade: "Upgrade"
-  arsenal-parent: '&7Upgrade from: '
-  arsenal-missing-parent: '&cMissing prerequisite equipment in inventory.'
-  arsenal-missing-component: '&cMissing Slayer crafting components.'
-  arsenal-diagnostic-config: 'Arsenal configuration rejected: %detail%'
-  arsenal-diagnostic-migration: 'Arsenal migration rejected: %detail%'
-  arsenal-diagnostic-component: 'Invalid Arsenal component: %detail%'
-  arsenal-diagnostic-equipment: 'Invalid Arsenal equipment: %detail%'
-  arsenal-diagnostic-set: 'Invalid Arsenal armor set: %detail%'
-  arsenal-diagnostic-modifier: 'Invalid Arsenal modifier: %detail%'
-  arsenal-diagnostic-callback: 'Arsenal modifier failed: %detail%'
-  arsenal-diagnostic-craft: 'Arsenal crafting failed: %detail%'
-  arsenal-diagnostic-recovery: 'Arsenal recovery failed: %detail%'
-  arsenal-diagnostic-background: 'Arsenal background save failed'
-  arsenal-diagnostic-prune: 'Arsenal receipt cleanup skipped: %detail%'
-  arsenal-diagnostic-save: 'Arsenal collection save failed: %detail%'
-  arsenal-ui-recovery-state: '&7Inventory comparison: '
-  arsenal-missing-parent: '&cMissing prerequisite equipment in inventory.'
-  arsenal-player: '&cPlayers only.'
-  arsenal-unlocked: '&aUnlocked'
-  arsenal-locked: '&cLocked'
-  arsenal-usage: '&7/slayerarsenal info <id> | craft <id> | upgrade <id>'
-  arsenal-unknown: '&cUnknown equipment.'
-  arsenal-bonuses: '&7Damage / XP bonus: %damage% / %xp%'
-  arsenal-ingredients: '&cMissing plain crafting materials.'
-  arsenal-crafted: '&aEquipment crafted.'
-  arsenal-busy: '&cCrafting already in progress.'
-  arsenal-cancelled: '&cCrafting cancelled.'
-  arsenal-changed: '&cCrafting state changed. Try again.'
-  arsenal-failed: '&cCrafting failed. Check your inventory.'
-  arsenal-pending: '&cPending Arsenal transaction. Contact staff.'
-  arsenal-denied: '&cPermission denied.'
-  arsenal-recovery-usage: '&7/slayerarsenal recovery <player UUID> <inspect|commit|discard>'
-  arsenal-no-pending: '&cNo available pending transaction.'
-  arsenal-ui-recovery-record: '&7Pending transaction: '
-  arsenal-already-recorded: '&cCollection already recorded; use commit.'
-  arsenal-resolved: '&aTransaction resolved.'
-  arsenal-space: '&cFree inventory space first.'
-  encounter-diagnostic-arena-cleanup-failed: 'Arena cleanup failed: '
-  encounter-diagnostic-invalid-encounter: 'Invalid encounter '
-  encounter-diagnostic-provider-failed: 'Provider failed: '
-  encounter-diagnostic-encounter-spawn-failed: 'Encounter spawn failed: '
-  encounter-diagnostic-invalid-encounter-milestone: 'Invalid encounter milestone: '
-  encounter-diagnostic-invalid-encounter-drop: 'Invalid encounter drop: '
-  encounter-diagnostic-encounter-reward-requires-recovery: 'Encounter reward requires recovery: '
-  encounter-diagnostic-cannot-inspect-reward-journal: 'Cannot inspect reward journal: '
-  encounter-diagnostic-arena-respawn-recovery: 'Arena respawn recovery: '
-  encounter-diagnostic-reward-recovery: 'Reward recovery: '
-  encounter-diagnostic-ability-failed: 'Ability failed: '
-  encounter-diagnostic-slayer-arena-return-pending: 'Slayer arena return pending: '
-  encounter-diagnostic-slayer-private-arena-cleanup-deferred: 'Slayer private arena cleanup deferred: '
-  encounter-arena-private: "&cThis arena is private."
-  encounter-assignment-line: "%id%: %kills%/%target%"
-  encounter-spawn: '&cA Slayer encounter has appeared!'
-  encounter-inventory-full: '&eFree inventory space to receive your encounter reward.'
-  encounter-victory: '&aSlayer encounter defeated!'
-  encounter-unavailable: '&cEncounter unavailable.'
-  boss-assignment-start: '&aBoss assignment accepted!'
-  encounter-recovery-entry: '%id% %owner% step=%step% %state%'
-  encounter-recovery-resolved: '&aReward resolution recorded: %id%'
-  encounter-recovery-failed: '&cReward recovery failed: %error%'
-  encounter-reward-pending: '&cAn encounter reward is awaiting recovery.'
-  encounter-none: 'None'
-  encounter-phase-default: "&cThe encounter grows stronger!"
-  encounter-stat-line: "%id%: %count%"
-  encounter-menu-browse: "Slayer Encounters"
-  encounter-menu-collection: "Encounter Collection"
-  encounter-menu-kills: "&7Kills: "
-  encounter-menu-unlocked: "&aUnlocked"
-  encounter-menu-locked: "&cLocked"
-  encounter-menu-required-kills: "&7Required kills: "
-  encounter-menu-cost: "&7Summon cost: "
-  encounter-menu-reward: "&7XP / points: "
-  encounter-menu-cooldown: "&7Cooldown (seconds): "
-  encounter-menu-previous: "&ePrevious"
-  encounter-menu-next: "&eNext"
-  encounter-menu-assignment: "&eBoss assignment"
-  encounter-menu-summon: "&cSummon boss"
-  encounter-menu-accept: "&aAccept assignment"
-  encounter-menu-bonus: "&7Bonus: "
-  encounter-menu-back: "&eBack"
-  encounter-menu-abandon: "&cConfirm abandonment"
-  master-tier: "&7Reputation tier: "
-  master-shop-hint: "&7Right-click to open shop"
-  master-shop-title: "Master Shop: "
-  masters-title: 'Slayer Masters'
-  master-locked: '&cThis master is unavailable.'
-  master-player-only: '&cPlayers only.'
-  master-completed: '&7Completed tasks: '
-  master-xp: '&7XP multiplier: '
-  master-points: '&7Points multiplier: '
-  unlock-locked: '&cRequirements not met.'
-  unlock-available: '&aAvailable'
-  unlock-category-task: 'Assignment'
-  unlock-category-master: 'Master'
-  unlock-category-shop_item: 'Shop item' 
-  admin-info: Level %level% | XP %xp% | Remaining %remaining%
-  admin-no-change: No change (or cancelled).
-  admin-updated: Progression updated.
-  boost-set: '&aBoost applied.'
-  cancel-disabled: '&cCancelling tasks is disabled in the config.yml!'
-  command-denied: '&cYou do not have permission to use this command.'
-  delivery-not-resolved: '&cNo pending delivery resolved.'
-  delivery-resolved: '&aDelivery resolved.'
-  givepointscommand-1: '&cInvalid usage! /givepoints <amount> <player> [-s]'
-  givepointscommand-2: '&cThat isn''t an integer!'
-  givepointscommand-3: '&cThat player is offline!'
-  gui-back: Back
-  gui-boost: '&6XP multiplier'
-  gui-history: '&6Recent XP history'
-  gui-level: '&7Level: '
-  gui-multiplier-value: '%multiplier%x'
-  gui-profile: '&6Slayer progression'
-  gui-remaining: '&7Remaining: '
-  gui-rewards: '&6Claim milestones'
-  gui-title: Slayer Progression
-  gui-virtual: '&7Virtual level: '
-  gui-xp: '&7XP: '
-  history-date-pattern: MMM d, yyyy HH:mm
-  history-delta: '%+,d XP'
-  history-empty: '&7No recent XP history.'
-  history-separator: ' | '
-  history-total: 'Total: %,d XP'
-  level-up: '&aYour Slayer level is now %level%!'
-  milestone: '&6Slayer milestone %level% claimed!'
-  monster-xp: '&7Recorded monster XP: '
-  next: Next
-  no-eligible-tasks: '&cNo eligible Slayer tasks are available.'
-  no-task: None
-  opened-menu: '&7Opened the Slayer menu for &e%player%'
-  placeholder-unavailable: N/A
-  player-offline: '&c%player% is offline!'
-  points-updated: '&c%player% &7now has &2%points% Slayer Points&7.'
-  previous: Previous
-  profile-level: '&6Slayer level: '
-  profile-max: Maximum level
-  profile-next: 'XP to next level: '
-  profile-xp: '&7Slayer XP: '
-  progressioncommand-1: No permission.
-  progressioncommand-2: Unknown player.
-  progressioncommand-3: Invalid progression arguments.
-  reloaded: '&aReloaded Slayer config!'
-  slayercommand-1: '&cYou need the permission slayer.openothers to do this!'
-  slayercommand-2: '&c/slayer [<player>] [-s]'
-  source-admin: Administration
-  source-api: Plugin API
-  source-gameplay: Gameplay
-  source-monster: Monster %mob%
-  source-task_completion: Task completion
-  source-unknown: '%source%'
-  threshold-row: '%level%: %xp%'
-  unlocks-title: Slayer unlocks
-  usage-slayerlevel: '&c/slayerlevel <set|info|thresholds> [player] [level]'
-  usage-slayerprogress: '&c/slayerprogress [boost <player> <multiplier> <minutes>
-    | resolve <uuid> <level> <retry|skip>]'
-  usage-slayerxp: '&c/slayerxp <give|take|set|reset|info|thresholds> [player] [amount]'
-  xp-gain: '&a+%xp% Slayer XP'
+  ADMIN_INFO: "Level %level% | XP %xp% | Remaining %remaining%"
+  ADMIN_NO_CHANGE: "No change (or cancelled)."
+  ADMIN_UPDATED: "Progression updated."
+  BOOST_SET: "&aBoost applied."
+  DELIVERY_NOT_RESOLVED: "&cNo pending delivery resolved."
+  DELIVERY_RESOLVED: "&aDelivery resolved."
+  LEVEL_UP: "&aYour Slayer level is now %level%!"
+  MILESTONE: "&6Slayer milestone %level% claimed!"
+  MONSTER_XP: "&7Recorded monster XP: "
+  PROGRESSIONCOMMAND_1: "No permission."
+  PROGRESSIONCOMMAND_2: "Unknown player."
+  PROGRESSIONCOMMAND_3: "Invalid progression arguments."
+  THRESHOLD_ROW: "%level%: %xp%"
+  XP_GAIN: "&a+%xp% Slayer XP"
 
-  assignment-info: '&7Streak / best / block slots:'
-  assignment-usage: '&7/slayerassignment <skip|block|unblock|prefer|unprefer|extend|reputation> [task ID]'
-  assignment-success: '&aAssignment updated.'
-  assignment-failed: '&cAction unavailable. Check task status, points and limits.'
+PROGRESSION_GUI:
+  BACK_NAME: "Back"
+  BOOST_NAME: "&6XP multiplier"
+  HISTORY_NAME: "&6Recent XP history"
+  LEVEL: "&7Level: "
+  MULTIPLIER_VALUE: "%multiplier%x"
+  PROFILE_NAME: "&6Slayer progression"
+  REMAINING: "&7Remaining: "
+  REWARDS_NAME: "&6Claim milestones"
+  TITLE: "Slayer Progression"
+  VIRTUAL: "&7Virtual level: "
+  XP: "&7XP: "
 
-  assignment-title: Assignments
-  assignment-block-click: '&7Left: block/unblock'
-  assignment-prefer-click: '&7Right: prefer/unprefer'
-  assignment-skip: Skip assignment
-  assignment-extend: Extend assignment
-  assignment-reputation: Master reputation
-  assignment-confirm: Confirm action
-  requirement-permission: '&7Permission: '
-  requirement-reputation: '&7Reputation: '
-  npc-usage: '&7/slayernpc <providers|bind|unbind|convert|unbind-target> [arguments]'
-  npc-player-only: '&cThis command requires a player.'
-  npc-no-target: '&cLook at a non-player living entity within six blocks.'
-  party-busy: '&cParty action already in progress.'
-  party-cancelled: '&cParty action cancelled.'
-  npc-success: '&aBinding updated.'
-  npc-failed: '&cInvalid binding.'
-  party-ui-ready: '&aReady'
-  party-ui-not-ready: '&7Not ready'
-  party-ui-leader: '&6Leader'
-  party-ui-member: '&7Member'
-  party-ui-create: '&aCreate party'
-  party-ui-browse: 'Public parties'
-  party-ui-inbox: 'Invitations'
-  party-ui-members: 'Members'
-  party-ui-leave: 'Leave party'
-  party-ui-invite: 'Invite player'
-  party-ui-public: 'Public'
-  party-ui-private: 'Private'
-  party-ui-disband: 'Disband party'
-  party-ui-previous: 'Previous'
-  party-ui-next: 'Next'
-  party-ui-back: 'Back'
-  party-ui-accept: 'Accept'
-  party-ui-decline: 'Decline'
-  party-ui-promote: 'Transfer leadership'
-  party-ui-kick: 'Remove member'
-  party-ui-confirm: 'Confirm party action'
-  party-ui-cancel: 'Cancel'
-  party-denied: '&cParty access denied.'
-  party-disabled: '&cParties unavailable.'
-  party-help: '&e/slayer party create|invite|accept|decline|join|leave|kick|promote|public|private|ready|browse|disband'
-  party-failed: '&cParty action failed.'
-  party-success: '&aParty action completed.'
-  party-leader: '&7Leader: '
-  party-ready-suffix: ' &a[ready]'
-  party-invited: '&eParty invitation from %player%. /slayer party accept %player%'
-  party-ui-home: 'Slayer Parties'
+PROGRESSION_PROFILE:
+  LEVEL: "&6Slayer level: "
+  MAX: "Maximum level"
+  NEXT: "XP to next level: "
+  XP: "&7Slayer XP: "
+
+UNLOCKS:
+  LOCKED: "&cRequirements not met."
+  AVAILABLE: "&aAvailable"
+  CATEGORY_TASK: "Assignment"
+  CATEGORY_MASTER: "Master"
+  CATEGORY_SHOP_ITEM: "Shop item"
+  UNLOCKS_TITLE: "Slayer unlocks"
+  REQUIREMENT_PERMISSION: "&7Permission: "
+  REQUIREMENT_REPUTATION: "&7Reputation: "
+
+XP_HISTORY:
+  DATE_PATTERN: "MMM d, yyyy HH:mm"
+  DELTA: "%+,d XP"
+  EMPTY: "&7No recent XP history."
+  SEPARATOR: " | "
+  TOTAL: "Total: %,d XP"
+  SOURCE_ADMIN: "Administration"
+  SOURCE_API: "Plugin API"
+  SOURCE_GAMEPLAY: "Gameplay"
+  SOURCE_MONSTER: "Monster %mob%"
+  SOURCE_TASK_COMPLETION: "Task completion"
+  SOURCE_UNKNOWN: "%source%"

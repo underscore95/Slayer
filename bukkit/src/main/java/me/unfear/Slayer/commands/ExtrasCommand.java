@@ -40,7 +40,7 @@ public final class ExtrasCommand implements CommandExecutor {
                 Integer.parseInt(args[2]),
                 args[3].equalsIgnoreCase("skip"));
         sender.sendMessage(
-            Progression.message(
+            me.unfear.Slayer.Language.message(
                 ok ? "delivery-resolved" : "delivery-not-resolved",
                 ok ? "&aDelivery resolved." : "&cNo pending delivery resolved."));
         return true;
@@ -56,7 +56,8 @@ public final class ExtrasCommand implements CommandExecutor {
       try {
         if (ProgressionExtras.boost(
             p.getUniqueId(), Double.parseDouble(args[2]), Long.parseLong(args[3]))) {
-          sender.sendMessage(Progression.message("boost-set", "&aBoost applied."));
+          sender.sendMessage(
+              me.unfear.Slayer.Language.message("PROGRESSION.BOOST_SET", "&aBoost applied."));
           return true;
         }
       } catch (final NumberFormatException ignored) {
@@ -68,8 +69,8 @@ public final class ExtrasCommand implements CommandExecutor {
   private boolean usage(final CommandSender sender) {
 
     sender.sendMessage(
-        Progression.message(
-            "usage-slayerprogress",
+        me.unfear.Slayer.Language.message(
+            "COMMANDS.USAGE_SLAYERPROGRESS",
             "&c/slayerprogress [boost <player> <multiplier> <minutes> | resolve <uuid> <level>"
                 + " <retry|skip>]"));
     return true;

@@ -104,8 +104,8 @@ final class PrivateArenaProvider implements ArenaProvider {
     } catch (Exception e) {
       Bukkit.getLogger()
           .warning(
-              me.unfear.Slayer.Progression.message(
-                      "encounter-diagnostic-slayer-private-arena-cleanup-deferred",
+              me.unfear.Slayer.Language.message(
+                      "ENCOUNTER_DIAGNOSTICS.SLAYER_PRIVATE_ARENA_CLEANUP_DEFERRED",
                       "Slayer private arena cleanup deferred: ")
                   + e);
     }

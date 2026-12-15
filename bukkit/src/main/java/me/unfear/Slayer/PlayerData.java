@@ -205,7 +205,8 @@ public class PlayerData {
     final Player online = Bukkit.getPlayer(player);
     if (online != null && getLevel() > previous) {
       online.sendMessage(
-          Progression.message("level-up", "&aYour Slayer level is now %level%!")
+          me.unfear.Slayer.Language.message(
+                  "PROGRESSION.LEVEL_UP", "&aYour Slayer level is now %level%!")
               .replace("%level%", String.valueOf(getLevel())));
       if (Main.inst.getConfig().getBoolean("progression.level-up-sound", true)) {
         online.playSound(online.getLocation(), org.bukkit.Sound.ENTITY_PLAYER_LEVELUP, 1, 1);

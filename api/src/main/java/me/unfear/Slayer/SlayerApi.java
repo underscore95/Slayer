@@ -20,38 +20,24 @@ import org.bukkit.plugin.Plugin;
  * @since 0.7.0
  */
 public interface SlayerApi {
-  /**
-   * Registers an arena provider under the supplied identifier.
-   */
+  /** Registers an arena provider under the supplied identifier. */
   void registerArena(Plugin owner, String id, ArenaProvider provider);
 
-  /**
-   * Registers a custom encounter entity provider.
-   */
+  /** Registers a custom encounter entity provider. */
   void registerEncounterProvider(Plugin owner, String id, EncounterProvider provider);
 
-  /**
-   * Registers a custom encounter combat ability.
-   */
+  /** Registers a custom encounter combat ability. */
   void registerEncounterAbility(Plugin owner, String id, EncounterAbility ability);
 
-  /**
-   * Registers a custom equipment and component provider.
-   */
+  /** Registers a custom equipment and component provider. */
   void registerItemProvider(Plugin owner, String id, ArsenalItemProvider provider);
 
-  /**
-   * Registers a combat modifier provider.
-   */
+  /** Registers a combat modifier provider. */
   void registerModifier(Plugin owner, String id, ArsenalModifier modifier);
 
-  /**
-   * Registers an NPC identification adapter.
-   */
+  /** Registers an NPC identification adapter. */
   void registerNpcProvider(Plugin owner, NpcProvider provider);
 
-  /**
-   * Returns the player's immutable party snapshot, or null if not in a party.
-   */
+  /** Returns the player's immutable party snapshot, or null if not in a party. */
   PartyRegistry.Party party(UUID player);
 }

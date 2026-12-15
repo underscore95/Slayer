@@ -108,7 +108,8 @@ public final class MilestoneDelivery {
         y.set(path + ".state", "COMPLETE");
         if (!persist(id)) return;
         p.sendMessage(
-            Progression.message("milestone", "&6Slayer milestone %level% claimed!")
+            me.unfear.Slayer.Language.message(
+                    "PROGRESSION.MILESTONE", "&6Slayer milestone %level% claimed!")
                 .replace("%level%", key));
       }
     } finally {

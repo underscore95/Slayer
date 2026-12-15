@@ -15,7 +15,6 @@ import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import me.unfear.Slayer.Main;
 import me.unfear.Slayer.PlayerData;
-import me.unfear.Slayer.Progression;
 import me.unfear.Slayer.unlock.UnlockService;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -152,8 +151,8 @@ public final class EncounterService implements Listener, CommandExecutor {
                     '&',
                     settings.getString(
                         "message",
-                        Progression.message(
-                            "encounter-phase-default", "&cThe encounter grows stronger!")))));
+                        me.unfear.Slayer.Language.message(
+                            "ENCOUNTERS.PHASE_DEFAULT", "&cThe encounter grows stronger!")))));
   }
 
   public void registerArena(
@@ -192,8 +191,8 @@ public final class EncounterService implements Listener, CommandExecutor {
         plugin
             .getLogger()
             .warning(
-                me.unfear.Slayer.Progression.message(
-                        "encounter-diagnostic-arena-cleanup-failed", "Arena cleanup failed: ")
+                me.unfear.Slayer.Language.message(
+                        "ENCOUNTER_DIAGNOSTICS.ARENA_CLEANUP_FAILED", "Arena cleanup failed: ")
                     + ex.getMessage());
       }
     }
@@ -373,8 +372,8 @@ public final class EncounterService implements Listener, CommandExecutor {
         plugin
             .getLogger()
             .warning(
-                me.unfear.Slayer.Progression.message(
-                        "encounter-diagnostic-invalid-encounter", "Invalid encounter ")
+                me.unfear.Slayer.Language.message(
+                        "ENCOUNTER_DIAGNOSTICS.INVALID_ENCOUNTER", "Invalid encounter ")
                     + id
                     + ": "
                     + ex.getMessage());
@@ -437,7 +436,7 @@ public final class EncounterService implements Listener, CommandExecutor {
   private void explain(final Player p, final Definition d, final String reason) {
 
     final String message =
-        Progression.message("encounter-block-" + reason, "&cEncounter: " + reason);
+        me.unfear.Slayer.Language.message("encounter-block-" + reason, "&cEncounter: " + reason);
     p.sendMessage(
         message
             .replace("%level%", d == null ? "?" : String.valueOf(d.requirement.level()))
@@ -501,8 +500,8 @@ public final class EncounterService implements Listener, CommandExecutor {
       plugin
           .getLogger()
           .warning(
-              me.unfear.Slayer.Progression.message(
-                      "encounter-diagnostic-provider-failed", "Provider failed: ")
+              me.unfear.Slayer.Language.message(
+                      "ENCOUNTER_DIAGNOSTICS.PROVIDER_FAILED", "Provider failed: ")
                   + ex.getMessage());
       return false;
     }
@@ -543,7 +542,9 @@ public final class EncounterService implements Listener, CommandExecutor {
         data.save();
       }
       persist();
-      p.sendMessage(Progression.message("encounter-spawn", "&cA Slayer encounter has appeared!"));
+      p.sendMessage(
+          me.unfear.Slayer.Language.message(
+              "ENCOUNTERS.SPAWN", "&cA Slayer encounter has appeared!"));
       return true;
     } catch (final RuntimeException ex) {
       final Active failed = active.remove(mob.getUniqueId());
@@ -555,8 +556,8 @@ public final class EncounterService implements Listener, CommandExecutor {
       plugin
           .getLogger()
           .warning(
-              me.unfear.Slayer.Progression.message(
-                      "encounter-diagnostic-encounter-spawn-failed", "Encounter spawn failed: ")
+              me.unfear.Slayer.Language.message(
+                      "ENCOUNTER_DIAGNOSTICS.ENCOUNTER_SPAWN_FAILED", "Encounter spawn failed: ")
                   + ex.getMessage());
       return false;
     }
@@ -626,8 +627,8 @@ public final class EncounterService implements Listener, CommandExecutor {
           plugin
               .getLogger()
               .warning(
-                  me.unfear.Slayer.Progression.message(
-                          "encounter-diagnostic-invalid-encounter-milestone",
+                  me.unfear.Slayer.Language.message(
+                          "ENCOUNTER_DIAGNOSTICS.INVALID_ENCOUNTER_MILESTONE",
                           "Invalid encounter milestone: ")
                       + key);
         }
@@ -657,8 +658,8 @@ public final class EncounterService implements Listener, CommandExecutor {
         plugin
             .getLogger()
             .warning(
-                me.unfear.Slayer.Progression.message(
-                        "encounter-diagnostic-invalid-encounter-drop", "Invalid encounter drop: ")
+                me.unfear.Slayer.Language.message(
+                        "ENCOUNTER_DIAGNOSTICS.INVALID_ENCOUNTER_DROP", "Invalid encounter drop: ")
                     + drop);
       }
     }
@@ -695,8 +696,8 @@ public final class EncounterService implements Listener, CommandExecutor {
       plugin
           .getLogger()
           .severe(
-              me.unfear.Slayer.Progression.message(
-                      "encounter-diagnostic-encounter-reward-requires-recovery",
+              me.unfear.Slayer.Language.message(
+                      "ENCOUNTER_DIAGNOSTICS.ENCOUNTER_REWARD_REQUIRES_RECOVERY",
                       "Encounter reward requires recovery: ")
                   + mob.getUniqueId()
                   + ": "
@@ -716,8 +717,8 @@ public final class EncounterService implements Listener, CommandExecutor {
       plugin
           .getLogger()
           .severe(
-              me.unfear.Slayer.Progression.message(
-                      "encounter-diagnostic-cannot-inspect-reward-journal",
+              me.unfear.Slayer.Language.message(
+                      "ENCOUNTER_DIAGNOSTICS.CANNOT_INSPECT_REWARD_JOURNAL",
                       "Cannot inspect reward journal: ")
                   + ex);
       return true;
@@ -751,8 +752,8 @@ public final class EncounterService implements Listener, CommandExecutor {
                     .getPlayerData(p.getUniqueId())
                     .hasEncounterReceipt(id))) {
           p.sendMessage(
-              Progression.message(
-                  "encounter-reward-pending", "&cAn encounter reward is awaiting recovery."));
+              me.unfear.Slayer.Language.message(
+                  "ENCOUNTERS.REWARD_PENDING", "&cAn encounter reward is awaiting recovery."));
           return;
         }
         if (step == 0) {
@@ -777,8 +778,8 @@ public final class EncounterService implements Listener, CommandExecutor {
           if (!simulation.addItem(reward.clone()).isEmpty()) {
             journal.resolve(id, false);
             p.sendMessage(
-                Progression.message(
-                    "encounter-inventory-full",
+                me.unfear.Slayer.Language.message(
+                    "ENCOUNTERS.INVENTORY_FULL",
                     "&eFree inventory space to receive your encounter reward."));
             return;
           }
@@ -813,7 +814,8 @@ public final class EncounterService implements Listener, CommandExecutor {
         journal.advance(id);
       }
       journal.remove(id);
-      p.sendMessage(Progression.message("encounter-victory", "&aSlayer encounter defeated!"));
+      p.sendMessage(
+          me.unfear.Slayer.Language.message("ENCOUNTERS.VICTORY", "&aSlayer encounter defeated!"));
     } finally {
       delivering.remove(p.getUniqueId());
     }
@@ -827,7 +829,9 @@ public final class EncounterService implements Listener, CommandExecutor {
       event.setCancelled(true);
       event
           .getPlayer()
-          .sendMessage(Progression.message("encounter-arena-private", "&cThis arena is private."));
+          .sendMessage(
+              me.unfear.Slayer.Language.message(
+                  "ENCOUNTERS.ARENA_PRIVATE", "&cThis arena is private."));
     }
   }
 
@@ -841,8 +845,8 @@ public final class EncounterService implements Listener, CommandExecutor {
       plugin
           .getLogger()
           .warning(
-              me.unfear.Slayer.Progression.message(
-                      "encounter-diagnostic-arena-respawn-recovery", "Arena respawn recovery: ")
+              me.unfear.Slayer.Language.message(
+                      "ENCOUNTER_DIAGNOSTICS.ARENA_RESPAWN_RECOVERY", "Arena respawn recovery: ")
                   + ex);
     }
   }
@@ -911,8 +915,8 @@ public final class EncounterService implements Listener, CommandExecutor {
                 plugin
                     .getLogger()
                     .warning(
-                        me.unfear.Slayer.Progression.message(
-                                "encounter-diagnostic-reward-recovery", "Reward recovery: ")
+                        me.unfear.Slayer.Language.message(
+                                "ENCOUNTER_DIAGNOSTICS.REWARD_RECOVERY", "Reward recovery: ")
                             + ex);
               }
             });
@@ -981,8 +985,8 @@ public final class EncounterService implements Listener, CommandExecutor {
             plugin
                 .getLogger()
                 .warning(
-                    me.unfear.Slayer.Progression.message(
-                            "encounter-diagnostic-ability-failed", "Ability failed: ")
+                    me.unfear.Slayer.Language.message(
+                            "ENCOUNTER_DIAGNOSTICS.ABILITY_FAILED", "Ability failed: ")
                         + ex.getMessage());
           }
         }
@@ -1006,8 +1010,8 @@ public final class EncounterService implements Listener, CommandExecutor {
               plugin
                   .getLogger()
                   .warning(
-                      me.unfear.Slayer.Progression.message(
-                              "encounter-diagnostic-ability-failed", "Ability failed: ")
+                      me.unfear.Slayer.Language.message(
+                              "ENCOUNTER_DIAGNOSTICS.ABILITY_FAILED", "Ability failed: ")
                           + ex.getMessage());
             }
           }
@@ -1065,7 +1069,8 @@ public final class EncounterService implements Listener, CommandExecutor {
         || records.contains(path)
         || !eligible(d, p, data)
         || !event(p, id, "ASSIGN")) {
-      p.sendMessage(Progression.message("encounter-unavailable", "&cEncounter unavailable."));
+      p.sendMessage(
+          me.unfear.Slayer.Language.message("ENCOUNTERS.UNAVAILABLE", "&cEncounter unavailable."));
       return;
     }
     records.set(path + ".id", id);
@@ -1073,7 +1078,9 @@ public final class EncounterService implements Listener, CommandExecutor {
     records.set(path + ".target", d.assignmentKills);
     records.set(path + ".reward", d.assignmentReward);
     persist();
-    p.sendMessage(Progression.message("boss-assignment-start", "&aBoss assignment accepted!"));
+    p.sendMessage(
+        me.unfear.Slayer.Language.message(
+            "ENCOUNTERS.BOSS_ASSIGNMENT_START", "&aBoss assignment accepted!"));
   }
 
   private Map<String, Integer> killRequirements(final ConfigurationSection s) {
@@ -1119,15 +1126,17 @@ public final class EncounterService implements Listener, CommandExecutor {
 
   private String assignmentLine(String path) {
 
-    return Progression.message("encounter-assignment-line", "%id%: %kills%/%target%")
+    return me.unfear.Slayer.Language.message("ENCOUNTERS.ASSIGNMENT_LINE", "%id%: %kills%/%target%")
         .replace(
-            "%id%", records.getString(path + ".id", Progression.message("encounter-none", "None")))
+            "%id%",
+            records.getString(
+                path + ".id", me.unfear.Slayer.Language.message("ENCOUNTERS.NONE", "None")))
         .replace("%kills%", String.valueOf(records.getInt(path + ".kills")))
         .replace("%target%", String.valueOf(records.getInt(path + ".target")));
   }
 
   private String label(String key, String fallback) {
-    return Progression.message("encounter-menu-" + key, fallback);
+    return me.unfear.Slayer.Language.message("encounter-menu-" + key, fallback);
   }
 
   private void openMenu(final Player p, final String mode, final int requested) {
@@ -1151,7 +1160,7 @@ public final class EncounterService implements Listener, CommandExecutor {
           final int count = records.getInt(p.getUniqueId() + ".loot." + d.id + "." + material);
           lore.add(
               (count > 0 ? ChatColor.GREEN : ChatColor.GRAY)
-                  + Progression.message("encounter-stat-line", "%id%: %count%")
+                  + me.unfear.Slayer.Language.message("ENCOUNTERS.STAT_LINE", "%id%: %count%")
                       .replace("%id%", material)
                       .replace("%count%", String.valueOf(count)));
         }
@@ -1318,7 +1327,8 @@ public final class EncounterService implements Listener, CommandExecutor {
         if (args.length == 1) {
           for (UUID id : journal.ids()) {
             sender.sendMessage(
-                Progression.message("encounter-recovery-entry", "%id% %owner% step=%step% %state%")
+                me.unfear.Slayer.Language.message(
+                        "ENCOUNTER_RECOVERY.ENTRY", "%id% %owner% step=%step% %state%")
                     .replace("%id%", id.toString())
                     .replace("%owner%", readPlan(id).getString("owner"))
                     .replace("%step%", String.valueOf(journal.step(id)))
@@ -1332,13 +1342,14 @@ public final class EncounterService implements Listener, CommandExecutor {
           final Player online = Bukkit.getPlayer(owner);
           if (online != null) deliver(online, id);
           sender.sendMessage(
-              Progression.message(
-                      "encounter-recovery-resolved", "&aReward resolution recorded: %id%")
+              me.unfear.Slayer.Language.message(
+                      "ENCOUNTER_RECOVERY.RESOLVED", "&aReward resolution recorded: %id%")
                   .replace("%id%", id.toString()));
         }
       } catch (Exception ex) {
         sender.sendMessage(
-            Progression.message("encounter-recovery-failed", "&cReward recovery failed: %error%")
+            me.unfear.Slayer.Language.message(
+                    "ENCOUNTER_RECOVERY.FAILED", "&cReward recovery failed: %error%")
                 .replace("%error%", String.valueOf(ex.getMessage())));
       }
       return true;
@@ -1356,7 +1367,8 @@ public final class EncounterService implements Listener, CommandExecutor {
         }
       } catch (Exception ex) {
         p.sendMessage(
-            Progression.message("encounter-recovery-failed", "&cReward recovery failed: %error%")
+            me.unfear.Slayer.Language.message(
+                    "ENCOUNTER_RECOVERY.FAILED", "&cReward recovery failed: %error%")
                 .replace("%error%", String.valueOf(ex.getMessage())));
       }
       return true;
@@ -1372,8 +1384,8 @@ public final class EncounterService implements Listener, CommandExecutor {
     if (pending(p.getUniqueId())
         && (args[0].equalsIgnoreCase("assign") || args[0].equalsIgnoreCase("abandon"))) {
       p.sendMessage(
-          Progression.message(
-              "encounter-reward-pending", "&cAn encounter reward is awaiting recovery."));
+          me.unfear.Slayer.Language.message(
+              "ENCOUNTERS.REWARD_PENDING", "&cAn encounter reward is awaiting recovery."));
       return true;
     }
     if (args[0].equalsIgnoreCase("assign") && args.length == 2) {
@@ -1399,7 +1411,7 @@ public final class EncounterService implements Listener, CommandExecutor {
           .forEach(
               d ->
                   p.sendMessage(
-                      Progression.message("encounter-stat-line", "%id%: %count%")
+                      me.unfear.Slayer.Language.message("ENCOUNTERS.STAT_LINE", "%id%: %count%")
                           .replace("%id%", d.id)
                           .replace(
                               "%count%",
@@ -1412,7 +1424,7 @@ public final class EncounterService implements Listener, CommandExecutor {
         for (String key : loot.getKeys(true)) {
           if (loot.isInt(key) || loot.isLong(key)) {
             p.sendMessage(
-                Progression.message("encounter-stat-line", "%id%: %count%")
+                me.unfear.Slayer.Language.message("ENCOUNTERS.STAT_LINE", "%id%: %count%")
                     .replace("%id%", key)
                     .replace("%count%", String.valueOf(loot.getLong(key))));
           }

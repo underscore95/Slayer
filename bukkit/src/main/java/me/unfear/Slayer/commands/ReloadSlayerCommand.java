@@ -44,7 +44,7 @@ public class ReloadSlayerCommand implements CommandExecutor {
     Main.inst.getParties().reload();
     Main.inst.localizeCommands();
     sender.sendMessage(
-        me.unfear.Slayer.Progression.message("reloaded", "&aReloaded Slayer config!"));
+        me.unfear.Slayer.Language.message("COMMANDS.RELOADED", "&aReloaded Slayer config!"));
     return true;
   }
 }

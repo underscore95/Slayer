@@ -39,7 +39,7 @@ public class SlayerMenu {
     // display some information
     final String currentTask =
         (data.getCurrentTask() == null
-            ? me.unfear.Slayer.Progression.message("no-task", "None")
+            ? me.unfear.Slayer.Language.message("GENERAL.NO_TASK", "None")
             : data.getCurrentTask().getName());
     final ItemStack profile = new ItemStack(Material.BIRCH_SIGN);
     final ItemMeta profileMeta = profile.getItemMeta();
@@ -50,16 +50,17 @@ public class SlayerMenu {
               lang.profileLore(data.getTasksCompleted(), data.getPoints(), currentTask));
       if (Main.inst.getConfig().getBoolean("progression.enabled", true)) {
         lore.add(
-            me.unfear.Slayer.Progression.message("profile-level", "&6Slayer level: ")
+            me.unfear.Slayer.Language.message("PROGRESSION_PROFILE.LEVEL", "&6Slayer level: ")
                 + data.getLevel());
         lore.add(
-            me.unfear.Slayer.Progression.message("profile-xp", "&7Slayer XP: ")
+            me.unfear.Slayer.Language.message("PROGRESSION_PROFILE.XP", "&7Slayer XP: ")
                 + data.getExperience());
         lore.add(
             ChatColor.GRAY
                 + (data.getRemainingExperience() == 0
-                    ? me.unfear.Slayer.Progression.message("profile-max", "Maximum level")
-                    : me.unfear.Slayer.Progression.message("profile-next", "XP to next level: ")
+                    ? me.unfear.Slayer.Language.message("PROGRESSION_PROFILE.MAX", "Maximum level")
+                    : me.unfear.Slayer.Language.message(
+                            "PROGRESSION_PROFILE.NEXT", "XP to next level: ")
                         + data.getRemainingExperience()));
       }
       profileMeta.setLore(lore);
@@ -183,7 +184,7 @@ public class SlayerMenu {
     final ItemStack manage = new ItemStack(Material.BOOK);
     final ItemMeta manageMeta = manage.getItemMeta();
     manageMeta.setDisplayName(
-        me.unfear.Slayer.Progression.message("assignment-title", "Assignments"));
+        me.unfear.Slayer.Language.message("ASSIGNMENTS.TITLE", "Assignments"));
     manage.setItemMeta(manageMeta);
     main.addItem(
         new GuiItem(manage, e -> me.unfear.Slayer.assignment.AssignmentMenu.open(player, 0)), 7, 2);
@@ -195,7 +196,7 @@ public class SlayerMenu {
     final ItemStack arsenal = new ItemStack(Material.DIAMOND_SWORD);
     final ItemMeta arsenalMeta = arsenal.getItemMeta();
     arsenalMeta.setDisplayName(
-        me.unfear.Slayer.Progression.message("arsenal-ui-title", "Slayer Arsenal"));
+        me.unfear.Slayer.Language.message("ARSENAL_GUI.TITLE", "Slayer Arsenal"));
     arsenal.setItemMeta(arsenalMeta);
     main.addItem(
         new GuiItem(
@@ -208,7 +209,7 @@ public class SlayerMenu {
     if (Main.inst.getParties().available(player)) {
       final ItemStack party = new ItemStack(Material.PLAYER_HEAD);
       final ItemMeta meta = party.getItemMeta();
-      meta.setDisplayName(me.unfear.Slayer.Progression.message("party-ui-home", "Slayer Parties"));
+      meta.setDisplayName(me.unfear.Slayer.Language.message("PARTY_GUI.HOME", "Slayer Parties"));
       party.setItemMeta(meta);
       main.addItem(
           new GuiItem(

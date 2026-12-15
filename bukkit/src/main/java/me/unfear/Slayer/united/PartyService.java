@@ -17,7 +17,6 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import me.unfear.Slayer.Main;
-import me.unfear.Slayer.Progression;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -251,7 +250,7 @@ public final class PartyService implements CommandExecutor, org.bukkit.event.Lis
   }
 
   private void tell(final CommandSender p, final String key, final String fallback) {
-    p.sendMessage(Progression.message("party-" + key, fallback));
+    p.sendMessage(me.unfear.Slayer.Language.message("party-" + key, fallback));
   }
 
   String name(final UUID id) {
@@ -320,12 +319,14 @@ public final class PartyService implements CommandExecutor, org.bukkit.event.Lis
                 "&e/slayer party"
                     + " create|invite|accept|decline|join|leave|kick|promote|public|private|ready|browse|disband");
           } else {
-            p.sendMessage(Progression.message("party-leader", "&7Leader: ") + name(party.leader()));
+            p.sendMessage(
+                me.unfear.Slayer.Language.message("PARTIES.LEADER", "&7Leader: ")
+                    + name(party.leader()));
             for (final UUID m : party.members()) {
               p.sendMessage(
                   name(m)
                       + (party.ready().contains(m)
-                          ? Progression.message("party-ready-suffix", " &a[ready]")
+                          ? me.unfear.Slayer.Language.message("PARTIES.READY_SUFFIX", " &a[ready]")
                           : ""));
             }
           }
@@ -359,8 +360,8 @@ public final class PartyService implements CommandExecutor, org.bukkit.event.Lis
           final Player recipient = Bukkit.getPlayer(t);
           if (recipient != null) {
             recipient.sendMessage(
-                Progression.message(
-                        "party-invited",
+                me.unfear.Slayer.Language.message(
+                        "PARTIES.INVITED",
                         "&eParty invitation from %player%. /slayer party accept %player%")
                     .replace("%player%", p.getName()));
           }

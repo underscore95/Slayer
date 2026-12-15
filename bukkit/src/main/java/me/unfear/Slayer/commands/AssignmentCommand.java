@@ -21,7 +21,7 @@ import org.bukkit.entity.Player;
 public final class AssignmentCommand implements CommandExecutor {
 
   private void msg(final Player p, final String key, final String fallback) {
-    p.sendMessage(Progression.message("assignment-" + key, fallback));
+    p.sendMessage(me.unfear.Slayer.Language.message("assignment-" + key, fallback));
   }
 
   public boolean onCommand(

@@ -39,20 +39,21 @@ public final class UnlockService {
     if (u == null) return List.of();
     final Requirement q = u.requirement();
     final java.util.ArrayList<String> lines = new java.util.ArrayList<>();
-    lines.add(me.unfear.Slayer.Progression.message("gui-level", "&7Level: ") + q.level());
+    lines.add(me.unfear.Slayer.Language.message("PROGRESSION_GUI.LEVEL", "&7Level: ") + q.level());
     lines.add(
-        me.unfear.Slayer.Progression.message("master-completed", "&7Completed tasks: ")
+        me.unfear.Slayer.Language.message("MASTERS.COMPLETED", "&7Completed tasks: ")
             + q.completed());
     if (!q.permission().isEmpty()) {
       lines.add(
-          me.unfear.Slayer.Progression.message("requirement-permission", "&7Permission: ")
+          me.unfear.Slayer.Language.message("UNLOCKS.REQUIREMENT_PERMISSION", "&7Permission: ")
               + q.permission());
     }
     q.reputation()
         .forEach(
             (k, v) ->
                 lines.add(
-                    me.unfear.Slayer.Progression.message("requirement-reputation", "&7Reputation: ")
+                    me.unfear.Slayer.Language.message(
+                            "UNLOCKS.REQUIREMENT_REPUTATION", "&7Reputation: ")
                         + k
                         + " "
                         + d.assignmentProfile.reputation.getOrDefault(k, 0)

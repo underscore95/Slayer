@@ -207,8 +207,8 @@ public class Main extends JavaPlugin implements SlayerApi {
       final org.bukkit.command.PluginCommand command = getCommand(name);
       if (command != null) {
         command.setPermissionMessage(
-            Progression.message(
-                "command-denied", "&cYou do not have permission to use this command."));
+            me.unfear.Slayer.Language.message(
+                "COMMANDS.COMMAND_DENIED", "&cYou do not have permission to use this command."));
       }
     }
   }

@@ -28,6 +28,7 @@ public class SlayerTask {
       final ArrayList<String> description,
       final int reward) {
 
+    super();
     this.id = id;
     this.mobType = mobType;
     this.kills = kills;

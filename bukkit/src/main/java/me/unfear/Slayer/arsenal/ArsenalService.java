@@ -19,7 +19,6 @@ import java.util.UUID;
 import java.util.WeakHashMap;
 import me.unfear.Slayer.Main;
 import me.unfear.Slayer.PlayerData;
-import me.unfear.Slayer.Progression;
 import me.unfear.Slayer.unlock.UnlockService;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -86,7 +85,7 @@ public final class ArsenalService implements Listener, CommandExecutor {
   }
 
   static String ui(final String key, final String fallback) {
-    return Progression.message("arsenal-ui-" + key, fallback);
+    return me.unfear.Slayer.Language.message("arsenal-ui-" + key, fallback);
   }
 
   private void checkThread() {
@@ -296,8 +295,8 @@ public final class ArsenalService implements Listener, CommandExecutor {
     }
     collection.diagnostic(
         org.bukkit.ChatColor.stripColor(
-            Progression.message(
-                "arsenal-diagnostic-background", "Arsenal background save failed")));
+            me.unfear.Slayer.Language.message(
+                "ARSENAL_DIAGNOSTICS.BACKGROUND", "Arsenal background save failed")));
     if (crafting.isEmpty()) {
       try {
         collection.pruneOrphans(journal);
@@ -897,12 +896,12 @@ public final class ArsenalService implements Listener, CommandExecutor {
         .getLogger()
         .warning(
             org.bukkit.ChatColor.stripColor(
-                    Progression.message("arsenal-diagnostic-" + key, fallback))
+                    me.unfear.Slayer.Language.message("arsenal-diagnostic-" + key, fallback))
                 .replace("%detail%", detail));
   }
 
   private void tell(final CommandSender p, final String key, final String fallback) {
-    p.sendMessage(Progression.message("arsenal-" + key, fallback));
+    p.sendMessage(me.unfear.Slayer.Language.message("arsenal-" + key, fallback));
   }
 
   @Override

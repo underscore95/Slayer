@@ -71,8 +71,8 @@ final class ArenaReturns {
     } catch (Exception e) {
       Bukkit.getLogger()
           .warning(
-              me.unfear.Slayer.Progression.message(
-                      "encounter-diagnostic-slayer-arena-return-pending",
+              me.unfear.Slayer.Language.message(
+                      "ENCOUNTER_DIAGNOSTICS.SLAYER_ARENA_RETURN_PENDING",
                       "Slayer arena return pending: ")
                   + p.getUniqueId()
                   + ": "

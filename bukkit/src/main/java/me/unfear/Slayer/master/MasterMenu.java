@@ -38,11 +38,15 @@ public final class MasterMenu {
 
     final List<String> lines =
         new java.util.ArrayList<>(Main.inst.getUnlocks().details("slayer:master/" + m.id(), d));
-    lines.add(Progression.message("master-xp", "&7XP multiplier: ") + m.experience());
-    lines.add(Progression.message("master-points", "&7Points multiplier: ") + m.points());
+    lines.add(
+        me.unfear.Slayer.Language.message("MASTERS.XP", "&7XP multiplier: ") + m.experience());
+    lines.add(
+        me.unfear.Slayer.Language.message("MASTERS.POINTS", "&7Points multiplier: ") + m.points());
     final ReputationTier tier = Main.inst.getMasters().tier(m.id(), d);
-    lines.add(Progression.message("master-tier", "&7Reputation tier: ") + Chat.format(tier.name()));
-    lines.add(Progression.message("master-shop-hint", "&7Right-click to open shop"));
+    lines.add(
+        me.unfear.Slayer.Language.message("MASTERS.TIER", "&7Reputation tier: ")
+            + Chat.format(tier.name()));
+    lines.add(me.unfear.Slayer.Language.message("MASTERS.SHOP_HINT", "&7Right-click to open shop"));
     return lines;
   }
 
@@ -50,7 +54,8 @@ public final class MasterMenu {
 
     final PlayerData d = Progression.data(p.getUniqueId());
     final List<SlayerMaster> masters = Main.inst.getMasters().all();
-    final ChestGui gui = new ChestGui(6, Progression.message("masters-title", "Slayer Masters"));
+    final ChestGui gui =
+        new ChestGui(6, me.unfear.Slayer.Language.message("MASTERS.TITLE", "Slayer Masters"));
     gui.setOnGlobalClick(e -> e.setCancelled(true));
     final StaticPane pane = new StaticPane(9, 6, Priority.NORMAL);
     for (int i = page * 45; i < Math.min(masters.size(), (page + 1) * 45); i++) {
@@ -75,7 +80,10 @@ public final class MasterMenu {
     if (page > 0) {
       pane.addItem(
           new GuiItem(
-              item(Material.ARROW, Progression.message("previous", "Previous"), List.of()),
+              item(
+                  Material.ARROW,
+                  me.unfear.Slayer.Language.message("GENERAL.PREVIOUS", "Previous"),
+                  List.of()),
               e -> open(p, page - 1)),
           0,
           5);
@@ -83,7 +91,10 @@ public final class MasterMenu {
     if ((page + 1) * 45 < masters.size()) {
       pane.addItem(
           new GuiItem(
-              item(Material.ARROW, Progression.message("next", "Next"), List.of()),
+              item(
+                  Material.ARROW,
+                  me.unfear.Slayer.Language.message("GENERAL.NEXT", "Next"),
+                  List.of()),
               e -> open(p, page + 1)),
           8,
           5);

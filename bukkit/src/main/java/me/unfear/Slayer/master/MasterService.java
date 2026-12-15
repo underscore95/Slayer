@@ -9,7 +9,6 @@ import java.util.Objects;
 import java.util.concurrent.ThreadLocalRandom;
 import me.unfear.Slayer.Main;
 import me.unfear.Slayer.PlayerData;
-import me.unfear.Slayer.Progression;
 import me.unfear.Slayer.SlayerTask;
 import me.unfear.Slayer.unlock.UnlockService;
 import org.bukkit.configuration.ConfigurationSection;
@@ -121,7 +120,8 @@ public final class MasterService {
     }
     final SlayerMaster m = get(id);
     if (m == null || !Main.inst.getUnlocks().allows("slayer:master/" + id, p, d)) {
-      p.sendMessage(Progression.message("master-locked", "&cThis master is unavailable."));
+      p.sendMessage(
+          me.unfear.Slayer.Language.message("MASTERS.LOCKED", "&cThis master is unavailable."));
       return false;
     }
     final ReputationTier tier = tier(id, d);
@@ -139,7 +139,8 @@ public final class MasterService {
     }
     if (total == 0) {
       p.sendMessage(
-          Progression.message("no-eligible-tasks", "&cNo eligible Slayer tasks are available."));
+          me.unfear.Slayer.Language.message(
+              "ASSIGNMENTS.NO_ELIGIBLE_TASKS", "&cNo eligible Slayer tasks are available."));
       return false;
     }
     long roll = ThreadLocalRandom.current().nextLong(total);

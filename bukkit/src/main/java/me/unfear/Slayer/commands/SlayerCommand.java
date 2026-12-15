@@ -37,14 +37,15 @@ public class SlayerCommand implements CommandExecutor {
       target = Bukkit.getPlayer(args[0]);
       if (!sender.hasPermission(Chat.format("slayer.openothers"))) {
         sender.sendMessage(
-            me.unfear.Slayer.Progression.message(
-                "slayercommand-1", "&cYou need the permission slayer.openothers to do this!"));
+            me.unfear.Slayer.Language.message(
+                "COMMANDS.SLAYERCOMMAND_1",
+                "&cYou need the permission slayer.openothers to do this!"));
         return true;
       }
 
       if (target == null) {
         sender.sendMessage(
-            me.unfear.Slayer.Progression.message("player-offline", "&c%player% is offline!")
+            me.unfear.Slayer.Language.message("COMMANDS.PLAYER_OFFLINE", "&c%player% is offline!")
                 .replace("%player%", args[0]));
         return true;
       }
@@ -52,7 +53,8 @@ public class SlayerCommand implements CommandExecutor {
 
     if (target == null) {
       sender.sendMessage(
-          me.unfear.Slayer.Progression.message("slayercommand-2", "&c/slayer [<player>] [-s]"));
+          me.unfear.Slayer.Language.message(
+              "COMMANDS.SLAYERCOMMAND_2", "&c/slayer [<player>] [-s]"));
       return true;
     }
 
@@ -60,8 +62,8 @@ public class SlayerCommand implements CommandExecutor {
         && args.length > 1
         && args[1].equalsIgnoreCase("-s")) {
       sender.sendMessage(
-          me.unfear.Slayer.Progression.message(
-                  "opened-menu", "&7Opened the Slayer menu for &e%player%")
+          me.unfear.Slayer.Language.message(
+                  "COMMANDS.OPENED_MENU", "&7Opened the Slayer menu for &e%player%")
               .replace("%player%", target.getName()));
     }
 

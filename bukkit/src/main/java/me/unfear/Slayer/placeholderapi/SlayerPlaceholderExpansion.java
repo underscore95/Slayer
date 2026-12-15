@@ -83,15 +83,15 @@ public class SlayerPlaceholderExpansion extends PlaceholderExpansion {
         return String.valueOf(data.getKills());
       case "required_kills":
         return task == null
-            ? me.unfear.Slayer.Progression.message("placeholder-unavailable", "N/A")
+            ? me.unfear.Slayer.Language.message("GENERAL.PLACEHOLDER_UNAVAILABLE", "N/A")
             : String.valueOf(task.getKills());
       case "current_task_name":
         return task == null
-            ? me.unfear.Slayer.Progression.message("placeholder-unavailable", "N/A")
+            ? me.unfear.Slayer.Language.message("GENERAL.PLACEHOLDER_UNAVAILABLE", "N/A")
             : task.getName();
       case "current_task_entity":
         return task == null
-            ? me.unfear.Slayer.Progression.message("placeholder-unavailable", "N/A")
+            ? me.unfear.Slayer.Language.message("GENERAL.PLACEHOLDER_UNAVAILABLE", "N/A")
             : task.getMobType().getName();
       default:
         return null; // Placeholder is unknown by the Expansion

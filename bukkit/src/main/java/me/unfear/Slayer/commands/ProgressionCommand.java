@@ -27,14 +27,14 @@ public final class ProgressionCommand implements TabExecutor {
 
     if (!sender.hasPermission("slayer.progression.admin")) {
       sender.sendMessage(
-          me.unfear.Slayer.Progression.message("progressioncommand-1", "No permission."));
+          me.unfear.Slayer.Language.message("PROGRESSION.PROGRESSIONCOMMAND_1", "No permission."));
       return true;
     }
     try {
       if (args.length == 1 && args[0].equalsIgnoreCase("thresholds")) {
         for (int i = 1; i <= Progression.curve().getMaxLevel(); i++) {
           sender.sendMessage(
-              Progression.message("threshold-row", "%level%: %xp%")
+              me.unfear.Slayer.Language.message("PROGRESSION.THRESHOLD_ROW", "%level%: %xp%")
                   .replace("%level%", Integer.toString(i))
                   .replace("%xp%", Long.toString(Progression.curve().getRequiredExperience(i))));
         }
@@ -52,14 +52,16 @@ public final class ProgressionCommand implements TabExecutor {
       if (online != null) target = online;
       if (target == null) {
         sender.sendMessage(
-            me.unfear.Slayer.Progression.message("progressioncommand-2", "Unknown player."));
+            me.unfear.Slayer.Language.message(
+                "PROGRESSION.PROGRESSIONCOMMAND_2", "Unknown player."));
         return true;
       }
       final PlayerData d = Progression.data(target.getUniqueId());
       final String action = args[0].toLowerCase(Locale.ROOT);
       if (action.equals("info")) {
         sender.sendMessage(
-            Progression.message("admin-info", "Level %level% | XP %xp% | Remaining %remaining%")
+            me.unfear.Slayer.Language.message(
+                    "PROGRESSION.ADMIN_INFO", "Level %level% | XP %xp% | Remaining %remaining%")
                 .replace("%level%", "" + d.getLevel())
                 .replace("%xp%", "" + d.getExperience())
                 .replace("%remaining%", "" + d.getRemainingExperience()));
@@ -77,13 +79,15 @@ public final class ProgressionCommand implements TabExecutor {
       } else if (!action.equals("set") && !action.equals("reset")) return usage(sender, cmd);
       sender.sendMessage(
           Progression.change(d, value, "ADMIN")
-              ? Progression.message("admin-updated", "Progression updated.")
-              : Progression.message("admin-no-change", "No change (or cancelled)."));
+              ? me.unfear.Slayer.Language.message(
+                  "PROGRESSION.ADMIN_UPDATED", "Progression updated.")
+              : me.unfear.Slayer.Language.message(
+                  "PROGRESSION.ADMIN_NO_CHANGE", "No change (or cancelled)."));
       return true;
     } catch (final RuntimeException e) {
       sender.sendMessage(
-          me.unfear.Slayer.Progression.message(
-              "progressioncommand-3", "Invalid progression arguments."));
+          me.unfear.Slayer.Language.message(
+              "PROGRESSION.PROGRESSIONCOMMAND_3", "Invalid progression arguments."));
       return true;
     }
   }
@@ -92,10 +96,11 @@ public final class ProgressionCommand implements TabExecutor {
 
     sender.sendMessage(
         cmd.getName().equalsIgnoreCase("slayerlevel")
-            ? Progression.message(
-                "usage-slayerlevel", "&c/slayerlevel <set|info|thresholds> [player] [level]")
-            : Progression.message(
-                "usage-slayerxp",
+            ? me.unfear.Slayer.Language.message(
+                "COMMANDS.USAGE_SLAYERLEVEL",
+                "&c/slayerlevel <set|info|thresholds> [player] [level]")
+            : me.unfear.Slayer.Language.message(
+                "COMMANDS.USAGE_SLAYERXP",
                 "&c/slayerxp <give|take|set|reset|info|thresholds> [player] [amount]"));
     return true;
   }

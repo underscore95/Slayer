@@ -10,7 +10,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import me.unfear.Slayer.Main;
-import me.unfear.Slayer.Progression;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -100,7 +99,7 @@ public final class CooperativeService implements CommandExecutor {
   }
 
   private void tell(final Player p, final String key, final String fallback) {
-    p.sendMessage(Progression.message("coop-" + key, fallback));
+    p.sendMessage(me.unfear.Slayer.Language.message("coop-" + key, fallback));
   }
 
   /**
@@ -156,7 +155,8 @@ public final class CooperativeService implements CommandExecutor {
         tell(p, "none", "&7No shared objective.");
       } else {
         p.sendMessage(
-            Progression.message("coop-status", "&aTask %task%: %kills%/%required%")
+            me.unfear.Slayer.Language.message(
+                    "COOPERATIVE_ASSIGNMENTS.STATUS", "&aTask %task%: %kills%/%required%")
                 .replace("%task%", String.valueOf(a.task()))
                 .replace("%kills%", String.valueOf(a.kills()))
                 .replace("%required%", String.valueOf(a.required())));

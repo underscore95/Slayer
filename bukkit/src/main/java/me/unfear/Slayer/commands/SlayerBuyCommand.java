@@ -61,7 +61,7 @@ public class SlayerBuyCommand implements CommandExecutor {
 
     if (!Main.inst.getUnlocks().allows("slayer:shop/" + id, player, data)) {
       sender.sendMessage(
-          me.unfear.Slayer.Progression.message("unlock-locked", "&cRequirements not met."));
+          me.unfear.Slayer.Language.message("UNLOCKS.LOCKED", "&cRequirements not met."));
       return true;
     }
     // can player buy more of this item?

@@ -27,8 +27,8 @@ public class CancelTaskCommand implements CommandExecutor {
 
     if (!Main.inst.getSlayerLoader().isCancelTask()) {
       player.sendMessage(
-          me.unfear.Slayer.Progression.message(
-              "cancel-disabled", "&cCancelling tasks is disabled in the config.yml!"));
+          me.unfear.Slayer.Language.message(
+              "COMMANDS.CANCEL_DISABLED", "&cCancelling tasks is disabled in the config.yml!"));
       return true;
     }
 

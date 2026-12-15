@@ -35,7 +35,7 @@ public final class ProgressionExtras {
   }
 
   private static String msg(final String key, final String fallback) {
-    return Progression.message(key, fallback);
+    return me.unfear.Slayer.Language.message(key, fallback);
   }
 
   private static YamlConfiguration read(final UUID id) {

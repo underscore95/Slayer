@@ -36,8 +36,9 @@ public class GivePointsCommand implements CommandExecutor {
 
     if (args.length < 2) {
       sender.sendMessage(
-          me.unfear.Slayer.Progression.message(
-              "givepointscommand-1", "&cInvalid usage! /givepoints <amount> <player> [-s]"));
+          me.unfear.Slayer.Language.message(
+              "COMMANDS.GIVEPOINTSCOMMAND_1",
+              "&cInvalid usage! /givepoints <amount> <player> [-s]"));
       return true;
     }
 
@@ -46,14 +47,16 @@ public class GivePointsCommand implements CommandExecutor {
       amount = Integer.parseInt(args[0]);
     } catch (final NumberFormatException e) {
       sender.sendMessage(
-          me.unfear.Slayer.Progression.message("givepointscommand-2", "&cThat isn't an integer!"));
+          me.unfear.Slayer.Language.message(
+              "COMMANDS.GIVEPOINTSCOMMAND_2", "&cThat isn't an integer!"));
       return true;
     }
 
     final Player target = Bukkit.getPlayer(args[1]);
     if (target == null) {
       sender.sendMessage(
-          me.unfear.Slayer.Progression.message("givepointscommand-3", "&cThat player is offline!"));
+          me.unfear.Slayer.Language.message(
+              "COMMANDS.GIVEPOINTSCOMMAND_3", "&cThat player is offline!"));
       return true;
     }
 
@@ -62,8 +65,8 @@ public class GivePointsCommand implements CommandExecutor {
 
     if (!(args.length >= 3 && args[2].equalsIgnoreCase("-s"))) {
       sender.sendMessage(
-          me.unfear.Slayer.Progression.message(
-                  "points-updated", "&c%player% &7now has &2%points% Slayer Points&7.")
+          me.unfear.Slayer.Language.message(
+                  "COMMANDS.POINTS_UPDATED", "&c%player% &7now has &2%points% Slayer Points&7.")
               .replace("%player%", target.getName())
               .replace("%points%", "" + data.getPoints()));
     }

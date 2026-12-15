@@ -1,7 +1,6 @@
 package me.unfear.Slayer.npc;
 
 import me.unfear.Slayer.Main;
-import me.unfear.Slayer.Progression;
 import org.bukkit.command.*;
 
 /**
@@ -24,7 +23,8 @@ public final class NpcCommand implements CommandExecutor {
         || (args.length == 1 && args[0].equalsIgnoreCase("unbind-target"))) {
       if (!(sender instanceof org.bukkit.entity.Player player)) {
         sender.sendMessage(
-            Progression.message("npc-player-only", "&cThis command requires a player."));
+            me.unfear.Slayer.Language.message(
+                "NPCS.PLAYER_ONLY", "&cThis command requires a player."));
         return true;
       }
       var eye = player.getEyeLocation();
@@ -43,8 +43,8 @@ public final class NpcCommand implements CommandExecutor {
           || !(hit.getHitEntity() instanceof org.bukkit.entity.LivingEntity entity)
           || entity instanceof org.bukkit.entity.Player) {
         sender.sendMessage(
-            Progression.message(
-                "npc-no-target", "&cLook at a non-player living entity within six blocks."));
+            me.unfear.Slayer.Language.message(
+                "NPCS.NO_TARGET", "&cLook at a non-player living entity within six blocks."));
         return true;
       }
       String uuid = entity.getUniqueId().toString();
@@ -58,8 +58,8 @@ public final class NpcCommand implements CommandExecutor {
       }
       sender.sendMessage(
           ok
-              ? Progression.message("npc-success", "&aBinding updated.")
-              : Progression.message("npc-failed", "&cInvalid binding."));
+              ? me.unfear.Slayer.Language.message("NPCS.SUCCESS", "&aBinding updated.")
+              : me.unfear.Slayer.Language.message("NPCS.FAILED", "&cInvalid binding."));
       return true;
     }
     if (args.length == 4 && args[0].equalsIgnoreCase("bind"))
@@ -68,15 +68,15 @@ public final class NpcCommand implements CommandExecutor {
       ok = registry.unbind(args[1], args[2]);
     else {
       sender.sendMessage(
-          Progression.message(
-              "npc-usage",
+          me.unfear.Slayer.Language.message(
+              "NPCS.USAGE",
               "&7/slayernpc <providers|bind|unbind|convert|unbind-target> [arguments]"));
       return true;
     }
     sender.sendMessage(
         ok
-            ? Progression.message("npc-success", "&aBinding updated.")
-            : Progression.message("npc-failed", "&cInvalid binding."));
+            ? me.unfear.Slayer.Language.message("NPCS.SUCCESS", "&aBinding updated.")
+            : me.unfear.Slayer.Language.message("NPCS.FAILED", "&cInvalid binding."));
     return true;
   }
 }

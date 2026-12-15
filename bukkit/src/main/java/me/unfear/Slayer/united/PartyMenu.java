@@ -8,7 +8,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 import me.unfear.Slayer.Main;
-import me.unfear.Slayer.Progression;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -31,7 +30,7 @@ public final class PartyMenu implements Listener {
   private static final int PAGE = 36;
 
   private static String msg(final String key, final String fallback) {
-    return Progression.message("party-ui-" + key, fallback);
+    return me.unfear.Slayer.Language.message("party-ui-" + key, fallback);
   }
 
   private static void command(
